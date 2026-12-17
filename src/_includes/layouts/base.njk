@@ -11,8 +11,10 @@
   <meta property="og:title" content="{{ title or site.name }}">
   <meta property="og:description" content="{{ description or site.description }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f141a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A0B0E" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="/assets/fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/wix-madefor-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/icon-180.png">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -20,15 +22,16 @@
   <link rel="stylesheet" href="/assets/css/site.css?v={{ build.version }}">
   <script src="/assets/js/site.js?v={{ build.version }}" defer></script>
 </head>
-<body>
+<body{% if page.url == "/" %} class="is-home"{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
+    <span class="scroll-progress" aria-hidden="true"></span>
     <button class="icon-button nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <a class="brand" href="/">
-      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10v12M8 22l4-12 4 12M9.5 17h5"/><circle cx="12" cy="8" r="1.6"/><path d="M8.5 4.5a5 5 0 0 0 0 7M15.5 4.5a5 5 0 0 1 0 7M5.6 2a9 9 0 0 0 0 12M18.4 2a9 9 0 0 1 0 12"/></svg>
+      {% include "partials/mark.njk" %}
       <span>{{ site.name }}</span>
     </a>
     <button class="icon-button theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
@@ -53,7 +56,8 @@
 
     <main id="main" class="content">
       {% if page.url != "/" %}
-      <header class="page-header">
+      <header class="page-header frame">
+        <div class="halftone-clouds" aria-hidden="true"></div>
         {% if section %}<p class="eyebrow">{{ section }}</p>{% endif %}
         <h1>{{ title }}</h1>
         {% if lede %}<p class="lede">{{ lede | safe }}</p>{% endif %}
@@ -80,6 +84,7 @@
         <p>Spotted an error or omission? Contact <a href="{{ site.qrz }}" rel="noopener" target="_blank">{{ site.callsign }} on QRZ</a>.</p>
         <p>Licence information is summarised from <a href="{{ site.ofcomLicence }}" rel="noopener" target="_blank">Ofcom's amateur radio licence terms</a>. Always check the current licence before transmitting.</p>
         <p><a href="{{ site.github }}" rel="noopener" target="_blank">Source on GitHub</a></p>
+        <p class="footer-wordmark" aria-hidden="true">{{ site.shortName }}</p>
       </footer>
     </main>
   </div>

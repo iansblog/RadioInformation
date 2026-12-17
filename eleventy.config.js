@@ -1,8 +1,10 @@
 // Eleventy configuration: https://www.11ty.dev/docs/config/
 // Build output goes to _site/, which Cloudflare Pages serves.
 
-import { readFileSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
 import { checkData } from "./scripts/check-data.js";
+import { cloudsSvg, worldDots } from "./scripts/halftone.js";
 
 const UNIT_TO_METRES = { m: 1, cm: 0.01, mm: 0.001 };
 
@@ -45,9 +47,21 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("urlencode", (value) => encodeURIComponent(String(value)));
 
-  // Inline the world land outline so its colours follow the light/dark theme.
-  const worldPath = /<path d="([^"]+)"/.exec(readFileSync("src/assets/img/world.svg", "utf8"))[1];
-  eleventyConfig.addShortcode("worldLand", () => `<path class="land" d="${worldPath}"/>`);
+  // Halftone artwork, generated once per build into _site/img/ (outside /assets/, which browsers cache for a year).
+  const HALFTONES = {
+    "halftone-clouds.svg": { width: 1200, height: 320, pitch: 10, seed: 7, rise: 0.9, tone: "dark" },
+    "halftone-band.svg": { width: 1200, height: 140, pitch: 10, seed: 23, rise: 0, tone: "dark" },
+    "halftone-mist.svg": { width: 1200, height: 160, pitch: 8, seed: 41, rise: 0.6, tone: "light" },
+  };
+  eleventyConfig.on("eleventy.after", ({ directories, dir }) => {
+    const out = join(directories?.output ?? dir.output, "img");
+    mkdirSync(out, { recursive: true });
+    for (const [file, opts] of Object.entries(HALFTONES)) writeFileSync(join(out, file), cloudsSvg(opts));
+  });
+
+  // Dotted world map for the grey line.
+  const landDots = worldDots("src/assets/img/world.svg", 2.5);
+  eleventyConfig.addShortcode("worldDots", () => `<path class="land-dots" d="${landDots}"/>`);
 
   // Changes on every build so browsers and the service worker pick up new files.
   eleventyConfig.addGlobalData("build", { version: Date.now().toString(36) });

@@ -5,12 +5,14 @@ const pad = (n) => String(n).padStart(2, "0");
 const utcTime = document.querySelector("[data-utc-time]");
 const utcDate = document.querySelector("[data-utc-date]");
 const localTime = document.querySelector("[data-local-time]");
+const telemetry = document.querySelector("[data-telemetry]");
 
 function tick() {
   const now = new Date();
   utcTime.textContent = `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}`;
   utcDate.textContent = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   localTime.textContent = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  if (telemetry) telemetry.textContent = `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())} UTC`;
 }
 
 // ---- Grey line -----------------------------------------------------------------------------------
@@ -34,6 +36,8 @@ function subsolarPoint(date) {
 
 const night = document.querySelector("[data-night]");
 const sun = document.querySelector("[data-sun]");
+const sunRing = document.querySelector("[data-sun-ring]");
+const terminator = document.querySelector("[data-terminator]");
 
 function drawGreyline() {
   const r = Math.PI / 180;
@@ -47,12 +51,104 @@ function drawGreyline() {
   // Night covers the pole tilted away from the sun.
   const edge = decl > 0 ? "360 180 L0 180" : "360 0 L0 0";
   night.setAttribute("d", `M${points.join(" L")} L${edge} Z`);
-  sun.setAttribute("cx", (sunLon + 180).toFixed(1));
-  sun.setAttribute("cy", (90 - decl).toFixed(1));
+  terminator?.setAttribute("d", `M${points.join(" L")}`);
+  for (const el of [sun, sunRing]) {
+    el?.setAttribute("cx", (sunLon + 180).toFixed(1));
+    el?.setAttribute("cy", (90 - decl).toFixed(1));
+  }
+}
+
+// ---- Sun times for London -------------------------------------------------------------------------
+// Dawn and dusk are civil twilight (sun 6° below the horizon), roughly the grey-line window.
+const LONDON = { lat: 51.5074, lon: -0.1278 };
+
+function sunTimes(date, lat, lon) {
+  const r = Math.PI / 180;
+  const d = (Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 12) - Date.UTC(2000, 0, 1, 12)) / 86400000;
+  const g = (357.529 + 0.98560028 * d) * r;
+  const q = 280.459 + 0.98564736 * d;
+  const L = (q + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * r;
+  const e = (23.439 - 0.00000036 * d) * r;
+  const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) / r;
+  const decl = Math.asin(Math.sin(e) * Math.sin(L));
+  let eqt = (q - ra) / 15;
+  eqt = ((eqt + 12) % 24 + 24) % 24 - 12;
+  const noon = 12 - lon / 15 - eqt; // hours, UTC
+  const at = (altitude) => {
+    const cosH = (Math.sin(altitude * r) - Math.sin(lat * r) * Math.sin(decl)) / (Math.cos(lat * r) * Math.cos(decl));
+    if (cosH < -1 || cosH > 1) return [null, null]; // sun never reaches that altitude today
+    const H = Math.acos(cosH) / r / 15;
+    return [noon - H, noon + H];
+  };
+  const [rise, set] = at(-0.833);
+  const [dawn, dusk] = at(-6);
+  return { dawn, rise, set, dusk };
+}
+
+function hhmm(hours) {
+  if (hours == null) return "–";
+  const mins = ((Math.round(hours * 60) % 1440) + 1440) % 1440;
+  return `${pad(Math.floor(mins / 60))}:${pad(mins % 60)}`;
+}
+
+function showSunTimes() {
+  const times = sunTimes(new Date(), LONDON.lat, LONDON.lon);
+  document.querySelectorAll("[data-sun-time]").forEach((el) => { el.textContent = hhmm(times[el.dataset.sunTime]); });
+  showNow();
+}
+
+// ---- What's likely open now ------------------------------------------------------------------------
+// A rule-of-thumb summary from the time of day in the UK, refined with HamQSL's band ratings and the
+// K-index once the live data has loaded. It is a starting point, not a forecast.
+let solar = null;
+
+function phaseNow(date = new Date()) {
+  const { dawn, rise, set, dusk } = sunTimes(date, LONDON.lat, LONDON.lon);
+  const h = date.getUTCHours() + date.getUTCMinutes() / 60;
+  if (rise == null) return "night";
+  if ((h >= dawn && h < rise + 0.5) || (h > set - 0.5 && h <= dusk)) return "greyline";
+  return h >= rise && h <= set ? "day" : "night";
+}
+
+const PHASE = {
+  day: { label: "Daytime", tip: "the higher HF bands (20 m to 10 m) are usually best for DX, with 40 m for the UK and Europe." },
+  night: { label: "Night", tip: "the lower bands (160 m to 40 m) are usually best; the higher bands tend to close." },
+  greyline: { label: "Grey line", tip: "a good time to try 160 m, 80 m and 40 m for long-distance contacts along the grey line." },
+};
+
+function showNow() {
+  const phaseEl = document.querySelector("[data-now-phase]");
+  const textEl = document.querySelector("[data-now-text]");
+  if (!phaseEl || !textEl) return;
+  const phase = phaseNow();
+  phaseEl.textContent = PHASE[phase].label;
+  let text = `In the UK: ${PHASE[phase].tip}`;
+
+  if (solar) {
+    // HamQSL rates band groups for day and night; at the grey line use whichever is coming.
+    const period = phase === "day" ? "day" : phase === "night" ? "night" : new Date().getUTCHours() < 12 ? "day" : "night";
+    const rated = (c) => solar.bands.filter((b) => b.time === period && b.condition === c).map((b) => b.name.replace("-", "–"));
+    const good = rated("Good"), fair = rated("Fair");
+    if (good.length || fair.length) {
+      const parts = [];
+      if (good.length) parts.push(`${good.join(", ")} good`);
+      if (fair.length) parts.push(`${fair.join(", ")} fair`);
+      text += ` HamQSL rates ${parts.join("; ")} for the ${period}.`;
+    } else {
+      text += ` HamQSL rates all HF bands poor for the ${period} at the moment.`;
+    }
+    const k = parseFloat(solar.kIndex);
+    if (k >= 5) text += ` K-index ${k}: a geomagnetic storm, so HF may be disrupted; watch 6 m and 2 m for aurora.`;
+    else if (k >= 4) text += ` K-index ${k}: unsettled, so expect noisier, less reliable HF.`;
+  }
+  textEl.textContent = text;
 }
 
 if (utcTime) {
   tick();
+  showSunTimes();
+  setInterval(showSunTimes, 3600000);
+  setInterval(showNow, 60000);
   drawGreyline();
   setInterval(tick, 1000);
   setInterval(drawGreyline, 60000);
@@ -81,6 +177,8 @@ async function loadSolar() {
       .map(([name, t]) => `<tr><th scope="row">${esc(name).replace("-", " – ")}</th><td>${badge(t.day)}</td><td>${badge(t.night)}</td></tr>`)
       .join("");
     widget.querySelector(".solar-live").hidden = false;
+    solar = data;
+    showNow();
     widget.querySelector(".solar-fallback").hidden = true;
   } catch {
     // Keep the image fallback.
