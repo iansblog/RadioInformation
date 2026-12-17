@@ -82,3 +82,31 @@ document.querySelector(".chart-picker")?.addEventListener("change", (e) => {
   if (e.target.name !== "licence") return;
   document.querySelectorAll(".wall-chart").forEach((chart) => { chart.hidden = chart.id !== e.target.value; });
 });
+
+// ---- Scroll progress and reveal ------------------------------------------
+// A hairline under the top bar shows how far down the page you are.
+const progress = document.querySelector(".scroll-progress");
+if (progress) {
+  let queued = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    queued = false;
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
+// Sections marked .reveal fade in as they scroll into view. The CSS only hides them once this class is
+// set, and only when the visitor hasn't asked for reduced motion, so nothing is lost without scripts.
+const reveals = document.querySelectorAll(".reveal");
+if (reveals.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -8% 0px" });
+  reveals.forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight) el.classList.add("is-in"); // already on screen
+    io.observe(el);
+  });
+  root.classList.add("reveal-ready");
+}

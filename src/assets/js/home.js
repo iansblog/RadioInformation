@@ -5,12 +5,14 @@ const pad = (n) => String(n).padStart(2, "0");
 const utcTime = document.querySelector("[data-utc-time]");
 const utcDate = document.querySelector("[data-utc-date]");
 const localTime = document.querySelector("[data-local-time]");
+const telemetry = document.querySelector("[data-telemetry]");
 
 function tick() {
   const now = new Date();
   utcTime.textContent = `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}`;
   utcDate.textContent = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   localTime.textContent = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  if (telemetry) telemetry.textContent = `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())} UTC`;
 }
 
 // ---- Grey line -----------------------------------------------------------------------------------
@@ -34,6 +36,8 @@ function subsolarPoint(date) {
 
 const night = document.querySelector("[data-night]");
 const sun = document.querySelector("[data-sun]");
+const sunRing = document.querySelector("[data-sun-ring]");
+const terminator = document.querySelector("[data-terminator]");
 
 function drawGreyline() {
   const r = Math.PI / 180;
@@ -47,12 +51,55 @@ function drawGreyline() {
   // Night covers the pole tilted away from the sun.
   const edge = decl > 0 ? "360 180 L0 180" : "360 0 L0 0";
   night.setAttribute("d", `M${points.join(" L")} L${edge} Z`);
-  sun.setAttribute("cx", (sunLon + 180).toFixed(1));
-  sun.setAttribute("cy", (90 - decl).toFixed(1));
+  terminator?.setAttribute("d", `M${points.join(" L")}`);
+  for (const el of [sun, sunRing]) {
+    el?.setAttribute("cx", (sunLon + 180).toFixed(1));
+    el?.setAttribute("cy", (90 - decl).toFixed(1));
+  }
+}
+
+// ---- Sun times for London -------------------------------------------------------------------------
+// Dawn and dusk are civil twilight (sun 6° below the horizon), roughly the grey-line window.
+const LONDON = { lat: 51.5074, lon: -0.1278 };
+
+function sunTimes(date, lat, lon) {
+  const r = Math.PI / 180;
+  const d = (Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 12) - Date.UTC(2000, 0, 1, 12)) / 86400000;
+  const g = (357.529 + 0.98560028 * d) * r;
+  const q = 280.459 + 0.98564736 * d;
+  const L = (q + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * r;
+  const e = (23.439 - 0.00000036 * d) * r;
+  const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) / r;
+  const decl = Math.asin(Math.sin(e) * Math.sin(L));
+  let eqt = (q - ra) / 15;
+  eqt = ((eqt + 12) % 24 + 24) % 24 - 12;
+  const noon = 12 - lon / 15 - eqt; // hours, UTC
+  const at = (altitude) => {
+    const cosH = (Math.sin(altitude * r) - Math.sin(lat * r) * Math.sin(decl)) / (Math.cos(lat * r) * Math.cos(decl));
+    if (cosH < -1 || cosH > 1) return [null, null]; // sun never reaches that altitude today
+    const H = Math.acos(cosH) / r / 15;
+    return [noon - H, noon + H];
+  };
+  const [rise, set] = at(-0.833);
+  const [dawn, dusk] = at(-6);
+  return { dawn, rise, set, dusk };
+}
+
+function hhmm(hours) {
+  if (hours == null) return "–";
+  const mins = ((Math.round(hours * 60) % 1440) + 1440) % 1440;
+  return `${pad(Math.floor(mins / 60))}:${pad(mins % 60)}`;
+}
+
+function showSunTimes() {
+  const times = sunTimes(new Date(), LONDON.lat, LONDON.lon);
+  document.querySelectorAll("[data-sun-time]").forEach((el) => { el.textContent = hhmm(times[el.dataset.sunTime]); });
 }
 
 if (utcTime) {
   tick();
+  showSunTimes();
+  setInterval(showSunTimes, 3600000);
   drawGreyline();
   setInterval(tick, 1000);
   setInterval(drawGreyline, 60000);

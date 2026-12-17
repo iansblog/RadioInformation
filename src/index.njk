@@ -2,14 +2,15 @@
 title: Amateur Radio Information
 description: Quick-reference information for UK radio amateurs. Band plans, calling frequencies, live propagation, calculators, digital modes and help getting licensed.
 ---
-<section class="hero">
+<section class="hero frame">
+  <div class="halftone-clouds" aria-hidden="true"></div>
   <div class="hero-text">
     <p class="eyebrow">For UK radio amateurs</p>
     <h1>{{ site.name }}</h1>
     <p class="lede">Quick-reference information for the shack: band plans, calling frequencies, live conditions, calculators and more, readable on any screen and available offline.</p>
     <p class="hero-actions">
-      <a class="button" href="/band-plan/">Open the band plan</a>
-      <a class="button-secondary" href="/getting-started/">New to radio?</a>
+      <a class="button-light" href="/band-plan/">Open the band plan <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button-ghost" href="/getting-started/">New to radio?</a>
     </p>
   </div>
   <div class="hero-widget" data-solar>
@@ -33,45 +34,61 @@ description: Quick-reference information for UK radio amateurs. Band plans, call
       {{ solarWidget(site) }}
     </div>
   </div>
+  <p class="telemetry" aria-hidden="true">Grid IO91 · <span data-telemetry>--:-- UTC</span><span class="tele-extra"> · 1.8 MHz – 250 GHz</span></p>
 </section>
 
-<section class="clock-panel" aria-labelledby="clock-title">
+<div class="home-split">
+<section class="clock-panel frame reveal" aria-labelledby="clock-title">
+  <div class="halftone-band" aria-hidden="true"></div>
   <div class="clock-text">
+    <p class="telemetry">Grey line · updated every minute</p>
     <h2 id="clock-title">Time and grey line</h2>
     <p class="utc"><span data-utc-time>--:--:--</span> <abbr title="Coordinated Universal Time">UTC</abbr></p>
     <p class="clock-sub"><span data-utc-date></span><br>Local time <span data-local-time>--:--</span></p>
-    <p class="clock-note">The shaded area is in darkness. Along the edge, the grey line, low-band signals often travel unusually far.</p>
+    <dl class="sun-times" aria-label="Sun times in London today, UTC">
+      <div><dt>Dawn</dt><dd data-sun-time="dawn">–</dd></div>
+      <div><dt>Sunrise</dt><dd data-sun-time="rise">–</dd></div>
+      <div><dt>Sunset</dt><dd data-sun-time="set">–</dd></div>
+      <div><dt>Dusk</dt><dd data-sun-time="dusk">–</dd></div>
+    </dl>
+    <p class="clock-note">London today, in UTC. The shaded area is in darkness; around dawn and dusk (the grey line) low-band signals often travel unusually far.</p>
   </div>
   <figure class="greyline">
     <svg viewBox="0 0 360 180" role="img" aria-label="World map showing where it is currently day and night">
+      <defs>
+        <pattern id="sea-dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle class="sea-dot" cx="2.5" cy="2.5" r=".45"/></pattern>
+      </defs>
       <rect class="sea" width="360" height="180"/>
-      {% worldLand %}
+      {% worldDots %}
       <path class="night" data-night/>
-      <circle class="uk" cx="179.9" cy="38.5" r="1.6"><title>London</title></circle>
-      <circle class="sun" data-sun r="3.5"/>
+      <path class="terminator" data-terminator/>
+      <circle class="sun-ring" data-sun-ring r="7"/>
+      <circle class="sun" data-sun r="3.2"/>
+      <circle class="uk" cx="179.9" cy="38.5" r="2"><title>London</title></circle>
     </svg>
   </figure>
 </section>
 
-{% for group in nav %}
-<section class="card-group" aria-labelledby="group-{{ loop.index }}">
-  <h2 id="group-{{ loop.index }}">{{ group.title }}</h2>
-  <ul class="card-grid cols-{{ group.items.length }}">
-    {% for item in group.items %}
-    <li class="card">
-      <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
-      <p>{{ item.description }}</p>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-{% endfor %}
+<nav class="quick-links reveal" aria-label="All pages">
+  {% for group in nav %}
+  <section class="quick-group" aria-labelledby="group-{{ loop.index }}">
+    <h2 id="group-{{ loop.index }}">{{ group.title }}</h2>
+    <ul>
+      {% for item in group.items %}
+      <li><a href="{{ item.url }}"><span class="ql-title">{{ item.title }}</span><span class="ql-desc">{{ item.description }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</nav>
+</div>
 
-<section class="card-group">
-  <h2>Open source</h2>
-  <p>This site is open source. Suggest a correction, or fork it and publish your own copy.</p>
-  <p class="hero-actions">
-    <a class="button-secondary" href="{{ site.github }}" rel="noopener" target="_blank">GitHub repository</a>
-  </p>
+<section class="open-source frame reveal">
+  <div class="halftone-band" aria-hidden="true"></div>
+  <div>
+    <h2>Open source</h2>
+    <p>This site is open source. Suggest a correction, or fork it and publish your own copy.</p>
+  </div>
+  <a class="button-light" href="{{ site.github }}" rel="noopener" target="_blank">GitHub repository <span class="arrow" aria-hidden="true">→</span></a>
 </section>
 <script src="/assets/js/home.js?v={{ build.version }}" defer></script>

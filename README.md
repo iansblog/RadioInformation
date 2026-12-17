@@ -16,21 +16,24 @@ It is hosted on Cloudflare Pages.
 src/
   _data/
     site.json          Site name, URLs, contact details
-    nav.json           Menu sections and page descriptions (also used for the home page cards)
+    nav.json           Menu sections and page descriptions (also used for the home page list)
     liveTools.json     Links on the Live Tools page
     tables/*.json      Table data for each page; edit these to correct or add rows
   _includes/
     layouts/base.njk   Shared page layout: header, menu, sources box, footer
     macros/tables.njk  Table, filter bar and solar widget components
+    partials/mark.njk  The dotted logo
   assets/css/site.css  All styles (light and dark themes, print and wall charts)
   assets/js/           Theme, menu, filters, calculators, home page clock/map/live data
   assets/img/world.svg World map for the grey line (Natural Earth, public domain)
+  assets/fonts/        Self-hosted fonts (SIL Open Font Licence, see LICENSES.txt)
   static/              Copied as-is: _headers, _redirects, robots.txt, favicon, app icons
   sw.njk               Service worker, so the site works offline
   manifest.njk         Web app manifest (install to home screen)
   *.njk                One file per page
 functions/api/solar.js Cloudflare Pages Function: live solar data from HamQSL as JSON
 scripts/check-data.js  Checks all table data; runs before every build
+scripts/halftone.js    Draws the halftone cloud artwork (into _site/img/) and the dotted world map at build time
 eleventy.config.js     Eleventy configuration
 ```
 
