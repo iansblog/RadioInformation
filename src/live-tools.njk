@@ -1,0 +1,20 @@
+---
+title: Live Tools
+section: Resources
+description: Useful live amateur radio websites. PSK Reporter, Reverse Beacon Network, DX clusters, UK repeater list, space weather, satellite passes and online receivers.
+lede: The websites radio amateurs keep open in the shack. None are run by this site; they open in a new tab.
+reviewed: 2026-12-17
+---
+{% for group in liveTools %}
+<section class="card-group" aria-labelledby="tools-{{ loop.index }}">
+  <h2 id="tools-{{ loop.index }}">{{ group.title }}</h2>
+  <ul class="card-grid cols-{{ group.items.length }}">
+    {% for item in group.items %}
+    <li class="card">
+      <h3><a href="{{ item.url }}" rel="noopener" target="_blank">{{ item.name }}<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+      <p>{{ item.description }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}

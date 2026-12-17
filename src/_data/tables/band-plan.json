@@ -1,0 +1,1020 @@
+{
+  "tables": [
+    {
+      "title": "Foundation licence",
+      "headers": [
+        "Band",
+        "Frequencies",
+        "Amateur allocation",
+        "Satellite allocation",
+        "Max power (PEP)"
+      ],
+      "rows": [
+        [
+          "2200 m",
+          "135.7 to 137.8 kHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "1 W (0 dBW) ERP"
+        ],
+        [
+          "160 m",
+          "1810 to 1830 kHz",
+          "Primary. Available on the basis of non-interference to other services outside the UK or Crown Dependencies.",
+          "Not allocated",
+          "25 W (14 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "160 m",
+          "1830 to 1850 kHz",
+          "Primary",
+          "Not allocated",
+          "25 W (14 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "160 m",
+          "1850 to 2000 kHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "25 W (14 dBW)"
+        ],
+        [
+          "80 m",
+          "3500 to 3800 kHz",
+          "Primary. Shared with other services.",
+          "Not allocated",
+          "25 W (14 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "40 m",
+          "7000 to 7100 kHz",
+          "Primary",
+          "Primary",
+          "25 W (14 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "40 m",
+          "7100 to 7200 kHz",
+          "Primary",
+          "Not allocated",
+          "25 W (14 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "30 m",
+          "10100 to 10150 kHz",
+          "Secondary",
+          "Not allocated",
+          "25 W (14 dBW)"
+        ],
+        [
+          "20 m",
+          "14000 to 14250 kHz",
+          "Primary",
+          "Primary",
+          "25 W (14 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "20 m",
+          "14250 to 14350 kHz",
+          "Primary",
+          "Not allocated",
+          "25 W (14 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "17 m",
+          "18068 to 18168 kHz",
+          "Primary",
+          "Primary",
+          "25 W (14 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "15 m",
+          "21000 to 21450 kHz",
+          "Primary",
+          "Primary",
+          "25 W (14 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "12 m",
+          "24890 to 24990 kHz",
+          "Primary",
+          "Primary",
+          "25 W (14 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "10 m",
+          "28.0 to 29.7 MHz",
+          "Primary",
+          "Primary",
+          "25 W (14 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "6 m",
+          "50 to 51 MHz",
+          "Primary. Available on the basis of non-interference to other services outside the UK or Crown Dependencies.",
+          "Not allocated",
+          "25 W (14 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "6 m",
+          "51 to 52 MHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "25 W (14 dBW)"
+        ],
+        [
+          "4 m",
+          "70.0 to 70.5 MHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "25 W (14 dBW)"
+        ],
+        [
+          "2 m",
+          "144 to 146 MHz",
+          "Primary",
+          "Primary",
+          "25 W (14 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "70 cm",
+          "430 to 431 MHz",
+          "Secondary",
+          "Not allocated",
+          "25 W (14 dBW) ERP"
+        ],
+        [
+          "70 cm",
+          "431 to 432 MHz",
+          "Secondary. Not available within 100 km of Charing Cross, London.",
+          "Not allocated",
+          "25 W (14 dBW) ERP"
+        ],
+        [
+          "70 cm",
+          "432 to 435 MHz",
+          "Secondary",
+          "Not allocated",
+          "25 W (14 dBW)"
+        ],
+        [
+          "70 cm",
+          "435 to 438 MHz",
+          "Secondary",
+          "Secondary",
+          "25 W (14 dBW)"
+        ],
+        [
+          "70 cm",
+          "438 to 440 MHz",
+          "Secondary",
+          "Not allocated",
+          "25 W (14 dBW)"
+        ],
+        [
+          "13 cm",
+          "2400 to 2450 MHz",
+          "Secondary. Users must accept interference from ISM users.",
+          "Secondary. Users must accept interference from ISM users.",
+          "2 W (3 dBW)"
+        ],
+        [
+          "6 cm",
+          "5650 to 5670 MHz",
+          "Secondary",
+          "Secondary. Earth to space only",
+          "2 W (3 dBW)"
+        ],
+        [
+          "6 cm",
+          "5670 to 5680 MHz",
+          "Secondary",
+          "Not allocated",
+          "2 W (3 dBW)"
+        ],
+        [
+          "6 cm",
+          "5755 to 5765 MHz",
+          "Secondary. Users must accept interference from ISM users.",
+          "Not allocated",
+          "2 W (3 dBW)"
+        ],
+        [
+          "6 cm",
+          "5820 to 5830 MHz",
+          "Secondary. Users must accept interference from ISM users.",
+          "Not allocated",
+          "2 W (3 dBW)"
+        ],
+        [
+          "3 cm",
+          "10.000 to 10.125 GHz",
+          "Secondary",
+          "Not allocated",
+          "1 W (0 dBW)"
+        ],
+        [
+          "3 cm",
+          "10.225 to 10.450 GHz",
+          "Secondary",
+          "Not allocated",
+          "1 W (0 dBW)"
+        ],
+        [
+          "3 cm",
+          "10.450 to 10.475 GHz",
+          "Secondary",
+          "Secondary",
+          "1 W (0 dBW)"
+        ],
+        [
+          "3 cm",
+          "10.475 to 10.500 GHz",
+          "Not allocated",
+          "Secondary",
+          "1 W (0 dBW)"
+        ]
+      ]
+    },
+    {
+      "title": "Intermediate licence",
+      "headers": [
+        "Band",
+        "Frequencies",
+        "Amateur allocation",
+        "Satellite allocation",
+        "Max power (PEP)"
+      ],
+      "rows": [
+        [
+          "2200 m",
+          "135.7 to 137.8 kHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "1 W (0 dBW) ERP"
+        ],
+        [
+          "160 m",
+          "1810 to 1830 kHz",
+          "Primary. Available on the basis of non-interference to other services outside the UK or Crown Dependencies.",
+          "Not allocated",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "160 m",
+          "1830 to 1850 kHz",
+          "Primary",
+          "Not allocated",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "160 m",
+          "1850 to 2000 kHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "32 W (15 dBW)"
+        ],
+        [
+          "80 m",
+          "3500 to 3800 kHz",
+          "Primary. Shared with other services.",
+          "Not allocated",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "40 m",
+          "7000 to 7100 kHz",
+          "Primary",
+          "Primary",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "40 m",
+          "7100 to 7200 kHz",
+          "Primary",
+          "Not allocated",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "30 m",
+          "10100 to 10150 kHz",
+          "Secondary",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "20 m",
+          "14000 to 14250 kHz",
+          "Primary",
+          "Primary",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "20 m",
+          "14250 to 14350 kHz",
+          "Primary",
+          "Not allocated",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "17 m",
+          "18068 to 18168 kHz",
+          "Primary",
+          "Primary",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "15 m",
+          "21000 to 21450 kHz",
+          "Primary",
+          "Primary",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "12 m",
+          "24890 to 24990 kHz",
+          "Primary",
+          "Primary",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "10 m",
+          "28.0 to 29.7 MHz",
+          "Primary",
+          "Primary",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "6 m",
+          "50 to 51 MHz",
+          "Primary. Available on the basis of non-interference to other services outside the UK or Crown Dependencies.",
+          "Not allocated",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "6 m",
+          "51 to 52 MHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "4 m",
+          "70.0 to 70.5 MHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "2 m",
+          "144 to 146 MHz",
+          "Primary",
+          "Primary",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "70 cm",
+          "430 to 431 MHz",
+          "Secondary",
+          "Not allocated",
+          "40 W (16 dBW) ERP"
+        ],
+        [
+          "70 cm",
+          "431 to 432 MHz",
+          "Secondary. Not available within 100 km of Charing Cross, London.",
+          "Not allocated",
+          "40 W (16 dBW) ERP"
+        ],
+        [
+          "70 cm",
+          "432 to 435 MHz",
+          "Secondary",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "70 cm",
+          "435 to 438 MHz",
+          "Secondary",
+          "Secondary",
+          "100 W (20 dBW)"
+        ],
+        [
+          "70 cm",
+          "438 to 440 MHz",
+          "Secondary",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "23 cm",
+          "1240 to 1260 MHz",
+          "Secondary",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "23 cm",
+          "1260 to 1270 MHz",
+          "Secondary",
+          "Secondary. Earth to space only",
+          "100 W (20 dBW)"
+        ],
+        [
+          "23 cm",
+          "1270 to 1325 MHz",
+          "Secondary",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "13 cm",
+          "2310 to 2350 MHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "13 cm",
+          "2390 to 2400 MHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "13 cm",
+          "2400 to 2450 MHz",
+          "Secondary. Users must accept interference from ISM users.",
+          "Secondary. Users must accept interference from ISM users.",
+          "100 W (20 dBW)"
+        ],
+        [
+          "9 cm",
+          "3400 to 3410 MHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "6 cm",
+          "5650 to 5670 MHz",
+          "Secondary",
+          "Secondary. Earth to space only",
+          "100 W (20 dBW)"
+        ],
+        [
+          "6 cm",
+          "5670 to 5680 MHz",
+          "Secondary",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "6 cm",
+          "5755 to 5765 MHz",
+          "Secondary. Users must accept interference from ISM users.",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "6 cm",
+          "5820 to 5830 MHz",
+          "Secondary. Users must accept interference from ISM users.",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "6 cm",
+          "5830 to 5850 MHz",
+          "Secondary. Users must accept interference from ISM users.",
+          "Secondary. Space to Earth only; must accept ISM interference.",
+          "100 W (20 dBW)"
+        ],
+        [
+          "3 cm",
+          "10.000 to 10.125 GHz",
+          "Secondary",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "3 cm",
+          "10.225 to 10.450 GHz",
+          "Secondary",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "3 cm",
+          "10.450 to 10.475 GHz",
+          "Secondary",
+          "Secondary",
+          "100 W (20 dBW)"
+        ],
+        [
+          "3 cm",
+          "10.475 to 10.500 GHz",
+          "Not allocated",
+          "Secondary",
+          "100 W (20 dBW)"
+        ],
+        [
+          "12 mm",
+          "24.00 to 24.05 GHz",
+          "Primary. Users must accept interference from ISM users.",
+          "Primary",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "12 mm",
+          "24.05 to 24.15 GHz",
+          "Secondary. Only with the written consent of Ofcom; must accept ISM interference.",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "12 mm",
+          "24.15 to 24.25 GHz",
+          "Secondary",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "6 mm",
+          "47.0 to 47.2 GHz",
+          "Primary",
+          "Primary",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "4 mm",
+          "75.500 to 75.875 GHz",
+          "Secondary",
+          "Secondary",
+          "100 W (20 dBW)"
+        ],
+        [
+          "4 mm",
+          "75.875 to 76.000 GHz",
+          "Primary",
+          "Primary",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "4 mm",
+          "76.0 to 77.5 GHz",
+          "Secondary",
+          "Secondary",
+          "100 W (20 dBW)"
+        ],
+        [
+          "4 mm",
+          "77.5 to 78.0 GHz",
+          "Primary",
+          "Primary",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "4 mm",
+          "78 to 81 GHz",
+          "Secondary",
+          "Secondary",
+          "100 W (20 dBW)"
+        ],
+        [
+          "2.5 mm",
+          "122.25 to 123.00 GHz",
+          "Secondary",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "2 mm",
+          "134 to 136 GHz",
+          "Primary",
+          "Primary",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "2 mm",
+          "136 to 141 GHz",
+          "Secondary",
+          "Secondary",
+          "100 W (20 dBW)"
+        ],
+        [
+          "1.2 mm",
+          "241 to 248 GHz",
+          "Secondary",
+          "Secondary",
+          "100 W (20 dBW)"
+        ],
+        [
+          "1.2 mm",
+          "248 to 250 GHz",
+          "Primary",
+          "Primary",
+          "100 W (20 dBW), 500 mW EIRP airborne"
+        ]
+      ]
+    },
+    {
+      "title": "Full licence",
+      "headers": [
+        "Band",
+        "Frequencies",
+        "Amateur allocation",
+        "Satellite allocation",
+        "Max power (PEP)"
+      ],
+      "rows": [
+        [
+          "2200 m",
+          "135.7 to 137.8 kHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "1 W (0 dBW) ERP"
+        ],
+        [
+          "630 m",
+          "472 to 479 kHz",
+          "Secondary",
+          "Not allocated",
+          "5 W (7 dBW) EIRP"
+        ],
+        [
+          "160 m",
+          "1810 to 1830 kHz",
+          "Primary. Available on the basis of non-interference to other services outside the UK or Crown Dependencies.",
+          "Not allocated",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "160 m",
+          "1830 to 1850 kHz",
+          "Primary",
+          "Not allocated",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "160 m",
+          "1850 to 2000 kHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "32 W (15 dBW)"
+        ],
+        [
+          "80 m",
+          "3500 to 3800 kHz",
+          "Primary. Shared with other services.",
+          "Not allocated",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "60 m",
+          "5258.5 to 5406.5 kHz, in 11 segments (see note)",
+          "Secondary. Non-interference to other services inside the UK or Crown Dependencies; conditions in licence note (g).",
+          "Not allocated",
+          "100 W (20 dBW), not exceeding 200 W EIRP"
+        ],
+        [
+          "40 m",
+          "7000 to 7100 kHz",
+          "Primary",
+          "Primary",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "40 m",
+          "7100 to 7200 kHz",
+          "Primary",
+          "Not allocated",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "30 m",
+          "10100 to 10150 kHz",
+          "Secondary",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "20 m",
+          "14000 to 14250 kHz",
+          "Primary",
+          "Primary",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "20 m",
+          "14250 to 14350 kHz",
+          "Primary",
+          "Not allocated",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "17 m",
+          "18068 to 18168 kHz",
+          "Primary",
+          "Primary",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "15 m",
+          "21000 to 21450 kHz",
+          "Primary",
+          "Primary",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "12 m",
+          "24890 to 24990 kHz",
+          "Primary",
+          "Primary",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "10 m",
+          "28.0 to 29.7 MHz",
+          "Primary",
+          "Primary",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "6 m",
+          "50 to 51 MHz",
+          "Primary. Available on the basis of non-interference to other services outside the UK or Crown Dependencies.",
+          "Not allocated",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "6 m",
+          "51 to 52 MHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "100 W (20 dBW)"
+        ],
+        [
+          "4 m",
+          "70.0 to 70.5 MHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "160 W (22 dBW)"
+        ],
+        [
+          "2 m",
+          "144 to 146 MHz",
+          "Primary",
+          "Primary",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "70 cm",
+          "430 to 431 MHz",
+          "Secondary",
+          "Not allocated",
+          "40 W (16 dBW) ERP"
+        ],
+        [
+          "70 cm",
+          "431 to 432 MHz",
+          "Secondary. Not available within 100 km of Charing Cross, London.",
+          "Not allocated",
+          "40 W (16 dBW) ERP"
+        ],
+        [
+          "70 cm",
+          "432 to 435 MHz",
+          "Secondary",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "70 cm",
+          "435 to 438 MHz",
+          "Secondary",
+          "Secondary",
+          "400 W (26 dBW)"
+        ],
+        [
+          "70 cm",
+          "438 to 440 MHz",
+          "Secondary",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "23 cm",
+          "1240 to 1260 MHz",
+          "Secondary",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "23 cm",
+          "1260 to 1270 MHz",
+          "Secondary",
+          "Secondary. Earth to space only",
+          "400 W (26 dBW)"
+        ],
+        [
+          "23 cm",
+          "1270 to 1325 MHz",
+          "Secondary",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "13 cm",
+          "2310 to 2350 MHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "13 cm",
+          "2390 to 2400 MHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "13 cm",
+          "2400 to 2450 MHz",
+          "Secondary. Users must accept interference from ISM users.",
+          "Secondary. Users must accept interference from ISM users.",
+          "400 W (26 dBW)"
+        ],
+        [
+          "9 cm",
+          "3400 to 3410 MHz",
+          "Secondary. Available on the basis of non-interference to other services.",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "6 cm",
+          "5650 to 5670 MHz",
+          "Secondary",
+          "Secondary. Earth to space only",
+          "400 W (26 dBW)"
+        ],
+        [
+          "6 cm",
+          "5670 to 5680 MHz",
+          "Secondary",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "6 cm",
+          "5755 to 5765 MHz",
+          "Secondary. Users must accept interference from ISM users.",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "6 cm",
+          "5820 to 5830 MHz",
+          "Secondary. Users must accept interference from ISM users.",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "6 cm",
+          "5830 to 5850 MHz",
+          "Secondary. Users must accept interference from ISM users.",
+          "Secondary. Space to Earth only; must accept ISM interference.",
+          "400 W (26 dBW)"
+        ],
+        [
+          "3 cm",
+          "10.000 to 10.125 GHz",
+          "Secondary",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "3 cm",
+          "10.225 to 10.450 GHz",
+          "Secondary",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "3 cm",
+          "10.450 to 10.475 GHz",
+          "Secondary",
+          "Secondary",
+          "400 W (26 dBW)"
+        ],
+        [
+          "3 cm",
+          "10.475 to 10.500 GHz",
+          "Not allocated",
+          "Secondary",
+          "400 W (26 dBW)"
+        ],
+        [
+          "12 mm",
+          "24.00 to 24.05 GHz",
+          "Primary. Users must accept interference from ISM users.",
+          "Primary",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "12 mm",
+          "24.05 to 24.15 GHz",
+          "Secondary. Only with the written consent of Ofcom; must accept ISM interference.",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "12 mm",
+          "24.15 to 24.25 GHz",
+          "Secondary",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "6 mm",
+          "47.0 to 47.2 GHz",
+          "Primary",
+          "Primary",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "4 mm",
+          "75.500 to 75.875 GHz",
+          "Secondary",
+          "Secondary",
+          "400 W (26 dBW)"
+        ],
+        [
+          "4 mm",
+          "75.875 to 76.000 GHz",
+          "Primary",
+          "Primary",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "4 mm",
+          "76.0 to 77.5 GHz",
+          "Secondary",
+          "Secondary",
+          "400 W (26 dBW)"
+        ],
+        [
+          "4 mm",
+          "77.5 to 78.0 GHz",
+          "Primary",
+          "Primary",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "4 mm",
+          "78 to 81 GHz",
+          "Secondary",
+          "Secondary",
+          "400 W (26 dBW)"
+        ],
+        [
+          "2.5 mm",
+          "122.25 to 123.00 GHz",
+          "Secondary",
+          "Not allocated",
+          "400 W (26 dBW)"
+        ],
+        [
+          "2 mm",
+          "134 to 136 GHz",
+          "Primary",
+          "Primary",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ],
+        [
+          "2 mm",
+          "136 to 141 GHz",
+          "Secondary",
+          "Secondary",
+          "400 W (26 dBW)"
+        ],
+        [
+          "1.2 mm",
+          "241 to 248 GHz",
+          "Secondary",
+          "Secondary",
+          "400 W (26 dBW)"
+        ],
+        [
+          "1.2 mm",
+          "248 to 250 GHz",
+          "Primary",
+          "Primary",
+          "1000 W (30 dBW), 500 mW EIRP airborne"
+        ]
+      ]
+    }
+  ]
+}

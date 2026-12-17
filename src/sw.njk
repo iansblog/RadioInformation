@@ -1,0 +1,54 @@
+---
+permalink: /sw.js
+layout: false
+eleventyExcludeFromCollections: true
+---
+// Service worker: keeps a copy of every page so the site works offline (for example when operating portable).
+// Pages: network first, so updates show straight away; the saved copy is used when offline.
+// CSS/JS/icons: cache first, since their URLs change with every build.
+const VERSION = "{{ build.version }}";
+const CACHE = `radio-info-${VERSION}`;
+const PAGES = [{% for item in collections.all %}"{{ item.url }}", {% endfor %}"/404.html"];
+const ASSETS = [
+  "/assets/css/site.css?v={{ build.version }}",
+  "/assets/js/theme.js?v={{ build.version }}",
+  "/assets/js/site.js?v={{ build.version }}",
+  "/assets/js/home.js?v={{ build.version }}",
+  "/assets/js/calculators.js?v={{ build.version }}",
+  "/favicon.svg",
+  "/manifest.webmanifest",
+  "/icons/icon-192.png",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([...PAGES, ...ASSETS])).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("radio-info-") && k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          const copy = response.clone();
+          if (response.ok) caches.open(CACHE).then((cache) => cache.put(request, copy));
+          return response;
+        })
+        .catch(async () => (await caches.match(request, { ignoreSearch: true })) || caches.match("/404.html")),
+    );
+    return;
+  }
+
+  event.respondWith(caches.match(request).then((cached) => cached || fetch(request)));
+});

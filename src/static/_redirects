@@ -1,0 +1,19 @@
+# Cloudflare Pages redirects: https://developers.cloudflare.com/pages/configuration/redirects/
+# Old page addresses from the original site, kept so existing links and bookmarks still work.
+/bandPlan.html                            /band-plan/            301
+/bandPlan                                 /band-plan/            301
+/cqCalling.html                           /cq-calling/           301
+/cqCalling                                /cq-calling/           301
+/propagation.html                         /propagation/          301
+/solarActivityAndHFPropagation.html       /solar-activity/       301
+/solarActivityAndHFPropagation            /solar-activity/       301
+/antennaTuningGuide.html                  /antenna-tuning/       301
+/antennaTuningGuide                       /antenna-tuning/       301
+/SDRApplications.html                     /sdr-applications/     301
+/SDRApplications                          /sdr-applications/     301
+/EMFComplianceTable.html                  /emf-compliance/       301
+/EMFComplianceTable                       /emf-compliance/       301
+/DigitalVoiceModes.html                   /digital-voice-modes/  301
+/DigitalVoiceModes                        /digital-voice-modes/  301
+/DigitalModeFrequenciesAndTools.html      /digital-modes/        301
+/DigitalModeFrequenciesAndTools           /digital-modes/        301

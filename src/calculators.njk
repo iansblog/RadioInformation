@@ -1,0 +1,101 @@
+---
+title: Calculators
+section: Technical
+description: Amateur radio calculators. Dipole, vertical and loop lengths, watts to dBW and dBm, ERP and EIRP, SWR and return loss, coax loss, and Maidenhead locators with distance and bearing.
+lede: Quick calculations for the shack. Everything runs in your browser and nothing is sent anywhere.
+reviewed: 2026-12-17
+---
+<nav class="jump-links" aria-label="On this page">
+  <a href="#antenna">Antenna length</a><a href="#power">Power &amp; EIRP</a><a href="#swr">SWR</a><a href="#coax">Coax loss</a><a href="#locator">Locator</a>
+</nav>
+
+<div class="calc-grid">
+  <section class="calc" id="antenna" data-calc="antenna">
+    <h2>Antenna length</h2>
+    <label class="field"><span>Frequency (MHz)</span><input type="number" name="f" value="14.175" min="0.1" step="any" inputmode="decimal"></label>
+    <dl class="results">
+      <div><dt>Half-wave dipole (total)</dt><dd data-out="dipole"></dd></div>
+      <div><dt>Each dipole leg</dt><dd data-out="leg"></dd></div>
+      <div><dt>Quarter-wave vertical</dt><dd data-out="vertical"></dd></div>
+      <div><dt>End-fed half-wave</dt><dd data-out="efhw"></dd></div>
+      <div><dt>Full-wave loop</dt><dd data-out="loop"></dd></div>
+    </dl>
+    <p class="calc-note">Uses 143/f for half-wave wire, 71.5/f for a quarter-wave and 306/f for a loop. Cut a little long and trim for best SWR.</p>
+  </section>
+
+  <section class="calc" id="power" data-calc="power">
+    <h2>Power &amp; EIRP</h2>
+    <div class="field-row">
+      <label class="field"><span>Transmitter power (W)</span><input type="number" name="w" value="100" min="0" step="any" inputmode="decimal"></label>
+      <label class="field"><span>Feeder loss (dB)</span><input type="number" name="loss" value="1" min="0" step="any" inputmode="decimal"></label>
+      <label class="field"><span>Antenna gain (dBi)</span><input type="number" name="gain" value="2.15" step="any" inputmode="decimal"></label>
+    </div>
+    <dl class="results">
+      <div><dt>Power</dt><dd data-out="dbw"></dd></div>
+      <div><dt>EIRP</dt><dd data-out="eirp"></dd></div>
+      <div><dt>ERP</dt><dd data-out="erp"></dd></div>
+    </dl>
+    <p class="calc-flag" data-out="emf" role="status"></p>
+    <p class="calc-note">A dipole has about 2.15 dBi gain (0 dBd). ERP = EIRP − 2.15 dB.</p>
+  </section>
+
+  <section class="calc" id="swr" data-calc="swr">
+    <h2>SWR</h2>
+    <label class="field"><span>SWR (for example 1.5 for 1.5:1)</span><input type="number" name="swr" value="1.5" min="1" step="any" inputmode="decimal"></label>
+    <dl class="results">
+      <div><dt>Return loss</dt><dd data-out="rl"></dd></div>
+      <div><dt>Power reflected</dt><dd data-out="refl"></dd></div>
+      <div><dt>Mismatch loss</dt><dd data-out="ml"></dd></div>
+    </dl>
+    <h3>Or from a power meter</h3>
+    <div class="field-row">
+      <label class="field"><span>Forward (W)</span><input type="number" name="fwd" min="0" step="any" inputmode="decimal"></label>
+      <label class="field"><span>Reflected (W)</span><input type="number" name="rev" min="0" step="any" inputmode="decimal"></label>
+    </div>
+    <dl class="results"><div><dt>SWR</dt><dd data-out="swrFromPower">Enter both powers</dd></div></dl>
+  </section>
+
+  <section class="calc" id="coax" data-calc="coax">
+    <h2>Coax loss</h2>
+    <div class="field-row">
+      <label class="field"><span>Cable</span>
+        <select name="cable">
+          <option value="rg58">RG58</option>
+          <option value="rg213" selected>RG213</option>
+          <option value="ecoflex10">Ecoflex 10 / Westflex 103</option>
+          <option value="lmr240">LMR-240</option>
+          <option value="lmr400">LMR-400</option>
+        </select>
+      </label>
+      <label class="field"><span>Frequency (MHz)</span><input type="number" name="f" value="145" min="0.1" step="any" inputmode="decimal"></label>
+      <label class="field"><span>Length (m)</span><input type="number" name="len" value="20" min="0" step="any" inputmode="decimal"></label>
+    </div>
+    <dl class="results">
+      <div><dt>Loss</dt><dd data-out="loss"></dd></div>
+      <div><dt>Power reaching the antenna</dt><dd data-out="pct"></dd></div>
+    </dl>
+    <p class="calc-note">Typical matched-line loss for new cable, from manufacturers' published figures. Check your cable's datasheet; old or wet coax is worse.</p>
+  </section>
+
+  <section class="calc calc-wide" id="locator" data-calc="locator">
+    <h2>Maidenhead locator</h2>
+    <div class="field-row">
+      <label class="field"><span>Latitude</span><input type="number" name="lat" value="51.5074" min="-90" max="90" step="any" inputmode="decimal"></label>
+      <label class="field"><span>Longitude</span><input type="number" name="lon" value="-0.1278" min="-180" max="180" step="any" inputmode="decimal"></label>
+      <button class="button-secondary" type="button" data-geolocate>Use my location</button>
+    </div>
+    <dl class="results"><div><dt>Locator</dt><dd data-out="loc" class="big"></dd></div></dl>
+    <p class="calc-flag" data-out="geoStatus" role="status"></p>
+    <h3>Distance and bearing</h3>
+    <div class="field-row">
+      <label class="field"><span>From locator</span><input type="text" name="from" value="IO91wm" maxlength="8" autocomplete="off" spellcheck="false"></label>
+      <label class="field"><span>To locator</span><input type="text" name="to" value="JO22" maxlength="8" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <dl class="results">
+      <div><dt>Distance</dt><dd data-out="dist"></dd></div>
+      <div><dt>Bearing</dt><dd data-out="brg"></dd></div>
+    </dl>
+    <p class="calc-note">Distances are great-circle, between the centres of the locator squares.</p>
+  </section>
+</div>
+<script src="/assets/js/calculators.js?v={{ build.version }}" defer></script>

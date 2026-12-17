@@ -1,0 +1,47 @@
+---
+title: Wall Charts
+section: Resources
+description: Printable one-page UK amateur band plans for Foundation, Intermediate and Full licences, showing frequencies and maximum power.
+lede: A one-page band plan for your licence level, sized for A4 landscape. Choose a licence, then print.
+reviewed: 2026-12-17
+sources:
+  - name: "Ofcom amateur radio licence terms (OFW611, February 2024)"
+    url: "https://www.ofcom.org.uk/siteassets/resources/documents/spectrum/emf/emf-amateur-licence-terms-and-conditions.pdf?v=368354"
+  - name: "RSGB band plan (January 2026 edition)"
+    url: "https://rsgb.org/main/operating/band-plans/"
+---
+{% set plans = tables["band-plan"].tables %}
+<form class="chart-picker" aria-label="Choose a licence">
+  {% for plan in plans %}
+  <label><input type="radio" name="licence" value="chart-{{ loop.index }}"{% if loop.first %} checked{% endif %}> {{ plan.title }}</label>
+  {% endfor %}
+  <button class="button" type="button" data-print>Print this chart</button>
+</form>
+
+{% for plan in plans %}
+<article class="wall-chart" id="chart-{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
+  <header class="wall-chart-head">
+    <h2>UK {{ plan.title }}: band plan</h2>
+    <p>From Ofcom licence terms (February 2024). Power is PEP unless stated.</p>
+  </header>
+  <div class="wall-chart-columns">
+    {% set half = (plan.rows.length / 2) | round(0, "ceil") %}
+    {% for part in [plan.rows.slice(0, half), plan.rows.slice(half)] %}
+    <table class="chart-table">
+      <thead><tr><th scope="col">Band</th><th scope="col">Frequencies</th><th scope="col">Max power</th></tr></thead>
+      <tbody>
+        {% for row in part %}
+        <tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] | replace(", in 11 segments (see note)", " (11 channels)") }}</td><td>{{ row[4] | replace(", 500 mW EIRP airborne", "") | replace(", not exceeding 200 W EIRP", ", max 200 W EIRP") }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endfor %}
+  </div>
+  <footer class="wall-chart-foot">
+    <p><strong>Emergency centres of activity (keep clear):</strong> 3.760, 7.110, 14.300, 18.160, 21.360 MHz.
+       <strong>FM calling:</strong> 145.500, 433.500 MHz. <strong>APRS:</strong> 144.800 MHz.
+       <strong>UK DV calling:</strong> 144.6125, 438.6125 MHz.</p>
+    <p>{{ site.url | replace("https://", "") }} · Summary only. The licence document is what counts.</p>
+  </footer>
+</article>
+{% endfor %}

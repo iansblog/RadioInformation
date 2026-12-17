@@ -1,0 +1,25 @@
+---
+title: EMF Compliance
+section: Technical
+description: What UK amateur radio licensees must do to comply with EMF exposure rules, with example separation distances by band.
+lede: Every UK licence includes a condition on electromagnetic field (EMF) exposure. This page explains what it means and gives rough example distances.
+reviewed: 2026-12-17
+sources:
+  - name: "Ofcom amateur radio licence terms (OFW611, February 2024)"
+    url: "https://www.ofcom.org.uk/siteassets/resources/documents/spectrum/emf/emf-amateur-licence-terms-and-conditions.pdf?v=368354"
+---
+{% from "macros/tables.njk" import dataTable %}
+<div class="explainer-grid">
+  <div class="explainer">
+    <h2>What the licence requires</h2>
+    <p>If your station can transmit more than 10 W EIRP (6.1 W ERP), you must make sure EMF exposure stays within the ICNIRP general public limits anywhere the public is, or could be, while you transmit. This applies whatever power your licence allows.</p>
+  </div>
+  <div class="explainer">
+    <h2>Keep records</h2>
+    <p>You must keep records showing how you checked compliance, and show them to Ofcom on request. Recheck whenever you change your antenna, power or location. Ofcom's "Guidance on EMF Compliance and Enforcement" explains how, and Ofcom provides an EMF calculator.</p>
+  </div>
+</div>
+<aside class="callout callout-warning">
+  <p><strong>Not an assessment.</strong> The distances below are rough examples only. Real distances depend on your antenna's gain and height, the mode's duty cycle, feeder loss and where people can be. Do your own assessment and keep the records. See Condition 9 of the <a href="{{ site.ofcomLicence }}" rel="noopener" target="_blank">Ofcom licence terms</a>.</p>
+</aside>
+{{ dataTable(tables["emf-compliance"].tables[0], { mono: [1, 2, 3] }) }}

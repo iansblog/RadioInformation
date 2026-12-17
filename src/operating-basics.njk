@@ -1,0 +1,64 @@
+---
+title: Operating Basics
+section: Start here
+description: The phonetic alphabet, common Q-codes, RST signal reports, abbreviations, and examples of SSB, CW and FT8 contacts.
+lede: The shared language of amateur radio, and how a typical contact goes on voice, Morse and FT8.
+reviewed: 2026-12-17
+---
+{% from "macros/tables.njk" import dataTable %}
+{% set tables = tables["operating-basics"].tables %}
+<h2>Phonetic alphabet</h2>
+<ul class="phonetics">
+  {% for word in ["Alfa","Bravo","Charlie","Delta","Echo","Foxtrot","Golf","Hotel","India","Juliett","Kilo","Lima","Mike","November","Oscar","Papa","Quebec","Romeo","Sierra","Tango","Uniform","Victor","Whiskey","X-ray","Yankee","Zulu"] %}
+  <li><span class="letter">{{ word[0] }}</span>{{ word }}</li>
+  {% endfor %}
+</ul>
+<p class="table-note">Numbers are said normally, though some operators say "niner" for 9 to avoid confusion with the German "nein".</p>
+
+{{ dataTable(tables[0]) }}
+
+<h2>Signal reports</h2>
+<p>Voice reports give readability and strength, for example "five and nine" (59). CW adds a third digit for tone, so 599 means a perfect tone. FT8 and other data modes report signal-to-noise ratio in dB, from about −24 (barely decodable) upwards.</p>
+<div class="table-pair">
+  {{ dataTable(tables[1], { level: 3 }) }}
+  {{ dataTable(tables[2], { level: 3 }) }}
+</div>
+
+{{ dataTable(tables[3]) }}
+
+<h2>How a contact goes</h2>
+<p>Before calling, listen for a while, then ask if the frequency is in use ("Is this frequency in use?", or <code>QRL?</code> in CW). Give your callsign often; the licence requires it as often as practicable.</p>
+<div class="qso-grid">
+  <figure class="qso">
+    <figcaption>SSB (voice)</figcaption>
+    <ol>
+      <li><b>M7ABC:</b> CQ CQ CQ, this is Mike Seven Alfa Bravo Charlie, calling CQ and listening.</li>
+      <li><b>2E0XYZ:</b> Mike Seven Alfa Bravo Charlie, this is Two Echo Zero X-ray Yankee Zulu. Over.</li>
+      <li><b>M7ABC:</b> 2E0XYZ, thanks for the call. You're five and nine. My name is Sam, QTH Reading. Over.</li>
+      <li><b>2E0XYZ:</b> Thanks Sam, you're five and seven here. Name Alex, near Leeds. Over.</li>
+      <li><b>M7ABC:</b> Thanks Alex, 73, 2E0XYZ from M7ABC, clear.</li>
+    </ol>
+  </figure>
+  <figure class="qso">
+    <figcaption>CW (Morse)</figcaption>
+    <ol class="mono">
+      <li>CQ CQ CQ DE M7ABC M7ABC K</li>
+      <li>M7ABC DE 2E0XYZ 2E0XYZ K</li>
+      <li>2E0XYZ DE M7ABC TU UR 599 599 NAME SAM QTH READING HW? 2E0XYZ DE M7ABC KN</li>
+      <li>M7ABC DE 2E0XYZ R TU SAM UR 579 NAME ALEX QTH LEEDS 73 M7ABC DE 2E0XYZ SK</li>
+      <li>2E0XYZ DE M7ABC TU 73 SK</li>
+    </ol>
+  </figure>
+  <figure class="qso">
+    <figcaption>FT8 (automatic sequence)</figcaption>
+    <ol class="mono">
+      <li>CQ M7ABC IO91</li>
+      <li>M7ABC 2E0XYZ IO93</li>
+      <li>2E0XYZ M7ABC -12</li>
+      <li>M7ABC 2E0XYZ R-08</li>
+      <li>2E0XYZ M7ABC RR73</li>
+      <li>M7ABC 2E0XYZ 73</li>
+    </ol>
+  </figure>
+</div>
+<p class="table-note">Callsigns and names here are examples only.</p>

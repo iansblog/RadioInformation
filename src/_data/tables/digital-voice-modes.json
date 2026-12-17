@@ -1,0 +1,79 @@
+{
+  "tables": [
+    {
+      "title": "Digital voice modes",
+      "headers": [
+        "Mode",
+        "Where you will find it",
+        "Networks and information",
+        "Modulation",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "DMR",
+          "70 cm and 2 m repeaters and hotspots",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://brandmeister.network/\">BrandMeister</a>, Phoenix, FreeDMR",
+          "4-FSK, 2-slot TDMA",
+          "The most common digital voice mode on UK repeaters"
+        ],
+        [
+          "D-STAR",
+          "2 m, 70 cm and 23 cm repeaters",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.icomamerica.com/en/products/amateur/dstar/default.aspx\">Icom D-STAR</a>, reflectors (REF/DCS/XLX)",
+          "GMSK",
+          "Icom's open standard; also carries low-speed data"
+        ],
+        [
+          "System Fusion (C4FM)",
+          "2 m and 70 cm repeaters",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.yaesu.com/jp/en/wires-x/\">Yaesu WIRES-X</a>, YSF reflectors",
+          "C4FM (4-FSK)",
+          "Yaesu's digital mode; most repeaters also pass FM"
+        ],
+        [
+          "WIRES-X",
+          "Internet linking for Fusion repeaters and nodes",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.yaesu.com/jp/en/wires-x/\">Yaesu WIRES-X</a>",
+          "C4FM (4-FSK)",
+          "Yaesu's internet linking system rather than a radio mode"
+        ],
+        [
+          "M17",
+          "70 cm and 2 m",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://m17project.org/\">M17 Project</a>",
+          "4-FSK",
+          "Open-source protocol using the Codec 2 voice codec"
+        ],
+        [
+          "FreeDV",
+          "HF, commonly 14.236 MHz USB",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://freedv.org/\">FreeDV</a>",
+          "OFDM",
+          "Open-source HF digital voice using a computer sound card"
+        ],
+        [
+          "NXDN",
+          "Some 70 cm amateur repeaters; widely used commercially",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.nxdn-forum.com/\">NXDN Forum</a>",
+          "4-FSK, FDMA",
+          "Mainly a professional (PMR) system"
+        ],
+        [
+          "P25",
+          "A few amateur repeaters; public safety in North America",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.apcointl.org/spectrum-management/what-is-p25/\">APCO P25</a>",
+          "C4FM / CQPSK",
+          "Not used by UK emergency services"
+        ],
+        [
+          "TETRA",
+          "380 to 400 MHz (UK emergency services)",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.tandcca.com/\">TCCA</a>",
+          "π/4 DQPSK, TDMA",
+          "Professional, encrypted system. Not amateur radio"
+        ]
+      ]
+    }
+  ]
+}

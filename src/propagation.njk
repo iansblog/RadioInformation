@@ -1,0 +1,23 @@
+---
+title: Band Propagation
+section: Propagation
+description: Typical amateur band propagation through the day, from 160 m to 23 cm, showing when each band supports DX, regional, NVIS and local contacts.
+lede: How each band typically behaves through the day. Real conditions change with the solar cycle, the season and geomagnetic activity, so check the live data below.
+reviewed: 2026-12-17
+sources:
+  - name: "HamQSL solar data (N0NBH)"
+    url: "https://www.hamqsl.com/solar.html"
+---
+{% from "macros/tables.njk" import dataTable, solarWidget %}
+{% set tables = tables.propagation.tables %}
+<ul class="legend" aria-label="Key">
+  <li><span class="badge badge-dx">DX</span> Long distance, up to about 3,200 km (2,000 miles)</li>
+  <li><span class="badge badge-region">Region</span> Medium distance, up to about 1,300 km (800 miles)</li>
+  <li><span class="badge badge-nvis">NVIS</span> Near vertical incidence skywave, up to about 500 km (300 miles)</li>
+  <li><span class="badge badge-local">Local</span> Within about 80 km (50 miles)</li>
+</ul>
+{{ dataTable(tables[0], { badges: true }) }}
+{{ dataTable(tables[1], { badges: true }) }}
+<p class="table-note">6 m openings are mostly Sporadic-E, between May and August. 2 m "Region" contacts depend on tropospheric lift, which is best in settled high-pressure weather.</p>
+<h2>Current conditions</h2>
+{{ solarWidget(site) }}

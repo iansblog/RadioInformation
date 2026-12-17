@@ -1,0 +1,19 @@
+---
+title: Digital Mode Frequencies & Tools
+section: Operating
+description: Dial frequencies, software, modulation and bandwidth for FT8, FT4, JS8Call, WSPR, RTTY, PSK31, SSTV and other amateur digital modes.
+lede: Where to find each data mode, and the software you need to decode it. Filter by mode or band, or search for a program.
+reviewed: 2026-12-17
+sources:
+  - name: "RSGB band plan (January 2026 edition)"
+    url: "https://rsgb.org/main/operating/band-plans/"
+  - name: "WSJT-X frequency defaults"
+    url: "https://wsjtx.github.io/wsjtx/"
+---
+{% from "macros/tables.njk" import dataTable, filterBar %}
+{% set tables = tables["digital-modes"].tables %}
+<aside class="callout">
+  <p>Single frequencies are <strong>USB dial frequencies</strong>, as used by WSJT-X and similar software; the signals sit up to about 3 kHz above. Ranges are the RSGB band plan segments where that mode is normally found.</p>
+</aside>
+{{ filterBar("#digital-modes .data-table", [{ label: "Mode", col: 0, sort: "alpha" }, { label: "Band", col: 1, sort: "band" }], tables) }}
+{{ dataTable(tables[0], { id: "digital-modes", mono: [2, 5], hideTitle: true }) }}

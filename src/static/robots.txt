@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amatureradio.26580.co.uk/sitemap.xml

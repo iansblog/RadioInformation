@@ -1,0 +1,36 @@
+---
+title: UK Callsigns
+section: Start here
+description: What UK amateur callsigns mean. M7, 2E0, M0 and G prefixes, regional letters for Scotland, Wales and Northern Ireland, suffixes such as /P and /M, and operating abroad.
+lede: A UK callsign shows the licence level it was issued for and, through an optional extra letter, where the station is.
+reviewed: 2026-12-17
+sources:
+  - name: "Ofcom amateur radio licence terms (OFW611, February 2024)"
+    url: "https://www.ofcom.org.uk/siteassets/resources/documents/spectrum/emf/emf-amateur-licence-terms-and-conditions.pdf?v=368354"
+  - name: "RSGB: Operating abroad"
+    url: "https://rsgb.org/main/operating/licensing-novs-visitors/operating-abroad/"
+---
+{% from "macros/tables.njk" import dataTable %}
+{% set tables = tables.callsigns.tables %}
+{{ dataTable(tables[0]) }}
+<p class="table-note">Older series stay in use, so each licence level has several prefixes. In the table, ABC stands for any letters.</p>
+
+<h2>Regional letters</h2>
+<p>A Regional Secondary Locator (RSL) is an extra letter, inserted as the second character, showing where the station is. It is optional for G and M callsigns, but <strong>required</strong> for Intermediate callsigns that begin with 2. That is why an Intermediate callsign in England starts 2E0.</p>
+{{ dataTable(tables[1], { hideTitle: true }) }}
+
+<h2>Suffixes</h2>
+<p>The licence allows any suffix after a slash, and none is required. These are the common ones:</p>
+{{ dataTable(tables[2], { hideTitle: true }) }}
+
+<h2>Operating abroad</h2>
+<div class="explainer-grid">
+  <div class="explainer">
+    <h2>Full licence</h2>
+    <p>You can operate temporarily (up to three months) in countries that apply CEPT Recommendation T/R 61-01, with the country's prefix before your callsign, for example <code>F/M0ABC</code> in France. Carry your licence validation document and the local rules. Longer stays need a local licence.</p>
+  </div>
+  <div class="explainer">
+    <h2>Foundation and Intermediate</h2>
+    <p>CEPT and reciprocal agreements do not apply, and the UK is not party to the CEPT recommendation for entry-level licences. You need permission from the country you are visiting.</p>
+  </div>
+</div>

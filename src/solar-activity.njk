@@ -1,0 +1,29 @@
+---
+title: Solar Activity & HF Propagation
+section: Propagation
+description: How the solar flux index (SFI) and the geomagnetic K-index affect HF radio propagation, with live solar-terrestrial data.
+lede: HF conditions depend mostly on the sun. Two numbers give a quick guide to what to expect. A high solar flux helps, and a high K-index hurts.
+reviewed: 2026-12-17
+sources:
+  - name: "HamQSL solar data (N0NBH)"
+    url: "https://www.hamqsl.com/solar.html"
+  - name: "NOAA space weather scales"
+    url: "https://www.swpc.noaa.gov/noaa-scales-explanation"
+---
+{% from "macros/tables.njk" import dataTable, solarWidget %}
+{% set tables = tables["solar-activity"].tables %}
+<div class="explainer-grid">
+  <div class="explainer">
+    <h2>Solar flux index (SFI)</h2>
+    <p>Measures the sun's radio output at 10.7 cm (2.8 GHz). Higher values mean a more strongly ionised ionosphere, which opens the higher HF bands (20 m to 10 m) for long-distance contacts.</p>
+  </div>
+  <div class="explainer">
+    <h2>K-index</h2>
+    <p>Measures disturbance of the Earth's magnetic field on a scale from 0 to 9. Low values mean quiet, stable conditions; high values mean storms that absorb or scatter HF signals, and sometimes bring aurora to VHF.</p>
+  </div>
+</div>
+{{ dataTable(tables[0]) }}
+{{ dataTable(tables[1]) }}
+<p class="table-note">These are rules of thumb. Season, time of day and the path you are working all matter as much as the numbers.</p>
+<h2>Current conditions</h2>
+{{ solarWidget(site) }}

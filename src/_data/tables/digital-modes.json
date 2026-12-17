@@ -1,0 +1,522 @@
+{
+  "tables": [
+    {
+      "title": "Digital modes",
+      "headers": [
+        "Mode",
+        "Band",
+        "Frequency (MHz)",
+        "Software",
+        "Modulation",
+        "Bandwidth (kHz)",
+        "Typical use"
+      ],
+      "rows": [
+        [
+          "FT8",
+          "160 m",
+          "1.840",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT8",
+          "80 m",
+          "3.573",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT8",
+          "60 m",
+          "5.357",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT8",
+          "40 m",
+          "7.074",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT8",
+          "30 m",
+          "10.136",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT8",
+          "20 m",
+          "14.074",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT8",
+          "17 m",
+          "18.100",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT8",
+          "15 m",
+          "21.074",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT8",
+          "12 m",
+          "24.915",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT8",
+          "10 m",
+          "28.074",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT8",
+          "6 m",
+          "50.313",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT8",
+          "4 m",
+          "70.154",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT8",
+          "2 m",
+          "144.174",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT8",
+          "70 cm",
+          "432.174",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "8-GFSK",
+          "0.05",
+          "Weak-signal contacts and DX"
+        ],
+        [
+          "FT4",
+          "80 m",
+          "3.575",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-GFSK",
+          "0.09",
+          "Fast contacts and contests"
+        ],
+        [
+          "FT4",
+          "40 m",
+          "7.0475",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-GFSK",
+          "0.09",
+          "Fast contacts and contests"
+        ],
+        [
+          "FT4",
+          "30 m",
+          "10.140",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-GFSK",
+          "0.09",
+          "Fast contacts and contests"
+        ],
+        [
+          "FT4",
+          "20 m",
+          "14.080",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-GFSK",
+          "0.09",
+          "Fast contacts and contests"
+        ],
+        [
+          "FT4",
+          "17 m",
+          "18.104",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-GFSK",
+          "0.09",
+          "Fast contacts and contests"
+        ],
+        [
+          "FT4",
+          "15 m",
+          "21.140",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-GFSK",
+          "0.09",
+          "Fast contacts and contests"
+        ],
+        [
+          "FT4",
+          "12 m",
+          "24.919",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-GFSK",
+          "0.09",
+          "Fast contacts and contests"
+        ],
+        [
+          "FT4",
+          "10 m",
+          "28.180",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-GFSK",
+          "0.09",
+          "Fast contacts and contests"
+        ],
+        [
+          "FT4",
+          "6 m",
+          "50.318",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-GFSK",
+          "0.09",
+          "Fast contacts and contests"
+        ],
+        [
+          "FT4",
+          "2 m",
+          "144.170",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-GFSK",
+          "0.09",
+          "Fast contacts and contests"
+        ],
+        [
+          "JS8Call",
+          "80 m",
+          "3.578",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"http://js8call.com/\">JS8Call</a>",
+          "8-GFSK",
+          "0.05",
+          "Keyboard chat and store-and-forward messaging"
+        ],
+        [
+          "JS8Call",
+          "40 m",
+          "7.078",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"http://js8call.com/\">JS8Call</a>",
+          "8-GFSK",
+          "0.05",
+          "Keyboard chat and store-and-forward messaging"
+        ],
+        [
+          "JS8Call",
+          "20 m",
+          "14.078",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"http://js8call.com/\">JS8Call</a>",
+          "8-GFSK",
+          "0.05",
+          "Keyboard chat and store-and-forward messaging"
+        ],
+        [
+          "WSPR",
+          "160 m",
+          "1.8366",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-FSK",
+          "0.006",
+          "Low-power propagation beacons"
+        ],
+        [
+          "WSPR",
+          "80 m",
+          "3.5686",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-FSK",
+          "0.006",
+          "Low-power propagation beacons"
+        ],
+        [
+          "WSPR",
+          "40 m",
+          "7.0386",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-FSK",
+          "0.006",
+          "Low-power propagation beacons"
+        ],
+        [
+          "WSPR",
+          "30 m",
+          "10.1387",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-FSK",
+          "0.006",
+          "Low-power propagation beacons"
+        ],
+        [
+          "WSPR",
+          "20 m",
+          "14.0956",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-FSK",
+          "0.006",
+          "Low-power propagation beacons"
+        ],
+        [
+          "WSPR",
+          "10 m",
+          "28.1246",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-FSK",
+          "0.006",
+          "Low-power propagation beacons"
+        ],
+        [
+          "WSPR",
+          "6 m",
+          "50.293",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "4-FSK",
+          "0.006",
+          "Low-power propagation beacons"
+        ],
+        [
+          "MSK144",
+          "6 m",
+          "50.280",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "MSK",
+          "2.4",
+          "Meteor scatter"
+        ],
+        [
+          "MSK144",
+          "2 m",
+          "144.360",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://wsjtx.github.io/wsjtx/\">WSJT-X</a>",
+          "MSK",
+          "2.4",
+          "Meteor scatter"
+        ],
+        [
+          "PSK31",
+          "80 m",
+          "3.580",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.w1hkj.org/\">fldigi</a>",
+          "BPSK",
+          "0.06",
+          "Keyboard chat"
+        ],
+        [
+          "PSK31",
+          "40 m",
+          "7.040",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.w1hkj.org/\">fldigi</a>",
+          "BPSK",
+          "0.06",
+          "Keyboard chat"
+        ],
+        [
+          "PSK31",
+          "20 m",
+          "14.070",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.w1hkj.org/\">fldigi</a>",
+          "BPSK",
+          "0.06",
+          "Keyboard chat"
+        ],
+        [
+          "RTTY",
+          "80 m",
+          "3.580 to 3.590",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.w1hkj.org/\">fldigi</a>, MMTTY",
+          "FSK (170 Hz shift)",
+          "0.25",
+          "Contests and DX"
+        ],
+        [
+          "RTTY",
+          "40 m",
+          "7.040 to 7.047",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.w1hkj.org/\">fldigi</a>, MMTTY",
+          "FSK (170 Hz shift)",
+          "0.25",
+          "Contests and DX"
+        ],
+        [
+          "RTTY",
+          "20 m",
+          "14.080 to 14.089",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.w1hkj.org/\">fldigi</a>, MMTTY",
+          "FSK (170 Hz shift)",
+          "0.25",
+          "Contests and DX"
+        ],
+        [
+          "RTTY",
+          "15 m",
+          "21.080 to 21.090",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.w1hkj.org/\">fldigi</a>, MMTTY",
+          "FSK (170 Hz shift)",
+          "0.25",
+          "Contests and DX"
+        ],
+        [
+          "RTTY",
+          "10 m",
+          "28.080 to 28.120",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.w1hkj.org/\">fldigi</a>, MMTTY",
+          "FSK (170 Hz shift)",
+          "0.25",
+          "Contests and DX"
+        ],
+        [
+          "Olivia",
+          "80 m",
+          "3.570 to 3.590",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.w1hkj.org/\">fldigi</a>",
+          "MFSK",
+          "0.5 to 1",
+          "Robust keyboard chat in poor conditions"
+        ],
+        [
+          "Olivia",
+          "40 m",
+          "7.040 to 7.047",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.w1hkj.org/\">fldigi</a>",
+          "MFSK",
+          "0.5 to 1",
+          "Robust keyboard chat in poor conditions"
+        ],
+        [
+          "Olivia",
+          "20 m",
+          "14.070 to 14.089",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.w1hkj.org/\">fldigi</a>",
+          "MFSK",
+          "0.5 to 1",
+          "Robust keyboard chat in poor conditions"
+        ],
+        [
+          "Pactor / Winlink",
+          "80 m",
+          "3.590 to 3.620",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://winlink.org/\">Winlink</a>, Pactor modem",
+          "PSK / QAM",
+          "0.5 to 2.4",
+          "Email over radio (automatic stations)"
+        ],
+        [
+          "Pactor / Winlink",
+          "40 m",
+          "7.047 to 7.053",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://winlink.org/\">Winlink</a>, Pactor modem",
+          "PSK / QAM",
+          "0.5 to 2.4",
+          "Email over radio (automatic stations)"
+        ],
+        [
+          "Pactor / Winlink",
+          "20 m",
+          "14.101 to 14.112",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://winlink.org/\">Winlink</a>, Pactor modem",
+          "PSK / QAM",
+          "0.5 to 2.4",
+          "Email over radio (automatic stations)"
+        ],
+        [
+          "SSTV",
+          "80 m",
+          "3.735",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://hamsoft.ca/pages/mmsstv.php\">MMSSTV</a>, QSSTV",
+          "Analogue (FM subcarrier on SSB)",
+          "2.5",
+          "Slow-scan television pictures"
+        ],
+        [
+          "SSTV",
+          "40 m",
+          "7.165",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://hamsoft.ca/pages/mmsstv.php\">MMSSTV</a>, QSSTV",
+          "Analogue (FM subcarrier on SSB)",
+          "2.5",
+          "Slow-scan television pictures"
+        ],
+        [
+          "SSTV",
+          "20 m",
+          "14.230",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://hamsoft.ca/pages/mmsstv.php\">MMSSTV</a>, QSSTV",
+          "Analogue (FM subcarrier on SSB)",
+          "2.5",
+          "Slow-scan television pictures"
+        ],
+        [
+          "SSTV",
+          "15 m",
+          "21.340",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://hamsoft.ca/pages/mmsstv.php\">MMSSTV</a>, QSSTV",
+          "Analogue (FM subcarrier on SSB)",
+          "2.5",
+          "Slow-scan television pictures"
+        ],
+        [
+          "SSTV",
+          "10 m",
+          "28.680",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://hamsoft.ca/pages/mmsstv.php\">MMSSTV</a>, QSSTV",
+          "Analogue (FM subcarrier on SSB)",
+          "2.5",
+          "Slow-scan television pictures"
+        ],
+        [
+          "SSTV",
+          "2 m",
+          "144.500",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://hamsoft.ca/pages/mmsstv.php\">MMSSTV</a>, QSSTV",
+          "Analogue (FM subcarrier on SSB)",
+          "2.5",
+          "Slow-scan television pictures"
+        ]
+      ]
+    }
+  ]
+}

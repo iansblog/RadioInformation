@@ -1,0 +1,81 @@
+{
+  "tables": [
+    {
+      "title": "SDR applications",
+      "headers": [
+        "Application",
+        "Frequency",
+        "Software and tools",
+        "What you get"
+      ],
+      "rows": [
+        [
+          "ADS-B aircraft tracking",
+          "1090 MHz",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://flightaware.com/adsb/piaware/\">PiAware</a>, dump1090, tar1090",
+          "Live positions of aircraft overhead"
+        ],
+        [
+          "APRS",
+          "144.800 MHz",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://aprs.fi/\">aprs.fi</a>, Direwolf",
+          "Position reports, messages and weather stations"
+        ],
+        [
+          "Marine AIS",
+          "161.975 and 162.025 MHz",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://github.com/jvde-github/AIS-catcher\">AIS-catcher</a>, <a rel=\"noopener\" target=\"_blank\" href=\"https://www.shipais.com/\">ShipAIS</a>",
+          "Ship positions around the coast"
+        ],
+        [
+          "Meteor-M weather satellites",
+          "137.1 / 137.9 MHz (LRPT)",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.satdump.org/\">SatDump</a>",
+          "Weather images. NOAA's analogue APT satellites have been retired"
+        ],
+        [
+          "ISS",
+          "145.800 MHz FM (voice and SSTV), 145.825 MHz (APRS)",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.ariss.org/\">ARISS</a>, Gpredict",
+          "Astronaut school contacts and SSTV events"
+        ],
+        [
+          "TinyGS satellite ground station",
+          "Mostly 433 MHz LoRa",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://tinygs.com/\">TinyGS</a>",
+          "Telemetry from small LoRa satellites"
+        ],
+        [
+          "Weather fax",
+          "Northwood: 2.6185, 4.610, 8.040, 11.0865 MHz; DWD: 3.855, 7.880, 13.8825 MHz (USB)",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.w1hkj.org/\">fldigi</a>, JWX",
+          "Weather charts from Royal Navy (Northwood) and German Weather Service"
+        ],
+        [
+          "FM broadcast",
+          "88 to 108 MHz",
+          "SDR++, SDR# (SDRSharp), GQRX",
+          "FM radio with RDS"
+        ],
+        [
+          "DAB radio",
+          "174 to 240 MHz (Band III)",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://www.welle.io/\">welle.io</a>",
+          "Digital radio"
+        ],
+        [
+          "Amateur bands",
+          "HF, VHF and UHF",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"https://gqrx.dk/\">GQRX</a>, SDR++, SDR#",
+          "Listen to CW, SSB, FM and digital modes"
+        ],
+        [
+          "Online SDRs",
+          "0 to 30 MHz",
+          "<a rel=\"noopener\" target=\"_blank\" href=\"http://websdr.ewi.utwente.nl:8901/\">University of Twente WebSDR</a>, KiwiSDR",
+          "Listen without any hardware"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+---
+title: SDR Applications
+section: Technical
+description: Things to receive with a software-defined radio in the UK, including ADS-B, APRS, AIS, weather satellites, the ISS and weather fax, with suggested software.
+lede: Popular things to receive with a low-cost software-defined radio such as an RTL-SDR, and the software to get started.
+reviewed: 2026-12-17
+---
+{% from "macros/tables.njk" import dataTable %}
+{{ dataTable(tables["sdr-applications"].tables[0], { hideTitle: true }) }}
+<aside class="callout callout-warning">
+  <p><strong>UK law:</strong> under the Wireless Telegraphy Act 2006 it is an offence to listen to, or pass on, the content of messages not intended for you. Broadcast, amateur, aircraft position, ship position and weather transmissions are fine to receive. Emergency service, pager and private mobile radio messages are not.</p>
+</aside>
