@@ -1,0 +1,15 @@
+// Cloudflare Workers configuration: https://developers.cloudflare.com/workers/wrangler/configuration/
+// "name" must match the Worker in the Cloudflare dashboard, or Workers Builds refuses to deploy.
+{
+  "name": "radioinformation",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    // Built by Eleventy before every deploy (build command: npx @11ty/eleventy).
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": { "enabled": true }
+}

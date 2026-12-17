@@ -1,7 +1,6 @@
-// Cloudflare Pages Function: GET /api/solar
+// GET /api/solar
 // Fetches HamQSL's solar XML (by N0NBH), converts it to JSON and caches it at the edge for 30 minutes,
 // so the home page can show live conditions as text without hotlinking an image.
-// Docs: https://developers.cloudflare.com/pages/functions/
 
 const SOURCE = "https://www.hamqsl.com/solarxml.php";
 const CACHE_SECONDS = 1800;
@@ -36,7 +35,7 @@ export function parseSolar(xml) {
   };
 }
 
-export async function onRequestGet() {
+export async function solarResponse() {
   try {
     const res = await fetch(SOURCE, {
       headers: { "User-Agent": "Mozilla/5.0 (compatible; amateur-radio-info-site)" },

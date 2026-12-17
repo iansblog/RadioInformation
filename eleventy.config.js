@@ -1,5 +1,5 @@
 // Eleventy configuration: https://www.11ty.dev/docs/config/
-// Build output goes to _site/, which Cloudflare Pages serves.
+// Build output goes to _site/, which the Cloudflare Worker serves as static assets (see wrangler.jsonc).
 
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -29,7 +29,7 @@ export default function (eleventyConfig) {
     "src/static/favicon.svg": "favicon.svg",
     "src/static/icons": "icons",
   });
-  // Pages Functions live in /functions at the repo root, not in the build output.
+  // The Worker code lives in /worker at the repo root, not in the build output.
 
   // Distinct values of one column across one or more tables, used to build filter dropdowns.
   // sort: "band" (longest wavelength first), "alpha", or anything else for first-seen order.
