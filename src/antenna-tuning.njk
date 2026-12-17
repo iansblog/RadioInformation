@@ -1,0 +1,12 @@
+---
+title: Antenna Tuning Guide
+section: Technical
+description: Half-wave dipole lengths and target SWR for each amateur band from 160 m to 23 cm.
+lede: Starting lengths for a half-wave dipole on each band, and the SWR to aim for once it is tuned.
+reviewed: 2026-12-17
+---
+{% from "macros/tables.njk" import dataTable %}
+<aside class="callout">
+  <p><strong>Rule of thumb:</strong> total length of a half-wave dipole in metres ≈ <code>143 ÷ frequency in MHz</code>. Each leg is half that. Cut the wire a little long, then trim both ends equally until the SWR is lowest at the frequency you use most.</p>
+</aside>
+{{ dataTable(tables["antenna-tuning"].tables[0], { mono: [1, 2] }) }}

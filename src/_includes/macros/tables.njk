@@ -1,0 +1,73 @@
+{#
+  dataTable(table, opts)
+    table: { title, headers: [], rows: [[]] }  (cells may contain HTML links)
+    opts.id        id for the section
+    opts.mono      column indexes shown in a monospaced, non-wrapping font (frequencies)
+    opts.badges    true to render non-empty cells after the first two as coloured badges
+    opts.note      short HTML note shown under the heading
+    opts.level     heading level, default 2
+    opts.hideTitle true to omit the heading
+#}
+{% macro dataTable(table, opts = {}) %}
+{% set mono = opts.mono or [] %}
+{% set level = opts.level or 2 %}
+<section class="table-section"{% if opts.id %} id="{{ opts.id }}"{% endif %}>
+  {% if table.title and not opts.hideTitle %}<h{{ level }}>{{ table.title }}</h{{ level }}>{% endif %}
+  {% if opts.note %}<p class="table-note">{{ opts.note | safe }}</p>{% endif %}
+  <div class="table-wrap" tabindex="0" role="region" aria-label="{{ table.title or 'Data table' }}">
+    <table class="data-table{% if opts.badges %} is-centred{% endif %}">
+      <thead>
+        <tr>{% for h in table.headers %}<th scope="col"{% if loop.index0 in mono %} class="num"{% endif %}>{{ h | safe }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for row in table.rows %}
+        <tr>
+          {% for cell in row %}
+          {% if loop.first %}<th scope="row">{{ cell | safe }}</th>
+          {% elif opts.badges and loop.index0 > 1 %}<td>{% if cell %}<span class="badge badge-{{ cell | lower }}">{{ cell }}</span>{% else %}<span class="none" aria-label="No reliable propagation">·</span>{% endif %}</td>
+          {% else %}<td{% if loop.index0 in mono %} class="num"{% endif %}>{{ cell | safe }}</td>
+          {% endif %}
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="empty" hidden>No rows in this table match the current filter.</p>
+</section>
+{% endmacro %}
+
+{#
+  filterBar(target, filters, tables)
+    target:  CSS selector for the tables to filter, e.g. ".band-plan .data-table"
+    filters: [{ label, col, sort }]  one dropdown per entry, built from the column's values
+    tables:  the table data, used to collect dropdown options
+#}
+{% macro filterBar(target, filters, tables) %}
+<form class="filter-bar" data-filter-target="{{ target }}" role="search">
+  {% for f in filters %}
+  <label class="field">
+    <span>{{ f.label }}</span>
+    <select data-col="{{ f.col }}">
+      <option value="">All</option>
+      {% for value in tables | uniqueColumn(f.col, f.sort) %}<option>{{ value }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endfor %}
+  <label class="field field-grow">
+    <span>Search</span>
+    <input type="search" placeholder="Type to filter rows…" autocomplete="off">
+  </label>
+  <button class="button-secondary" type="reset">Clear</button>
+  <p class="filter-status" aria-live="polite"></p>
+</form>
+{% endmacro %}
+
+{% macro solarWidget(site) %}
+<figure class="solar-widget">
+  <a href="{{ site.solarWidget.link }}" rel="noopener" target="_blank">
+    <img src="{{ site.solarWidget.image }}" alt="Current solar-terrestrial data from HamQSL: solar flux, sunspot number, A and K indices and band conditions" loading="lazy">
+  </a>
+  <figcaption>Live solar-terrestrial data courtesy of <a href="{{ site.solarWidget.link }}" rel="noopener" target="_blank">HamQSL.com</a> (N0NBH).</figcaption>
+</figure>
+{% endmacro %}

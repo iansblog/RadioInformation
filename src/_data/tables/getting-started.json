@@ -1,0 +1,33 @@
+{
+  "tables": [
+    {
+      "title": "UK licence levels",
+      "headers": [
+        "Licence",
+        "Callsign",
+        "Maximum power",
+        "What you can do"
+      ],
+      "rows": [
+        [
+          "Foundation",
+          "M7ABC",
+          "25 W on most bands",
+          "2200 m, 160 m to 10 m (except 60 m), 6 m, 4 m, 2 m and 70 cm, plus 2.4, 5.7 and 10 GHz at 1 to 2 W. All modes"
+        ],
+        [
+          "Intermediate",
+          "2E0ABC",
+          "100 W on most bands",
+          "Higher power, plus the microwave bands from 23 cm up to 250 GHz"
+        ],
+        [
+          "Full",
+          "M0ABC",
+          "1000 W on most HF and VHF bands",
+          "Every UK amateur band, including 60 m and 472 kHz. Temporary operation abroad under CEPT rules, and special event (GB) callsigns"
+        ]
+      ]
+    }
+  ]
+}

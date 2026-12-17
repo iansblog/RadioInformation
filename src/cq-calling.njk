@@ -1,0 +1,18 @@
+---
+title: Calling Frequencies
+section: Operating
+description: UK amateur calling frequencies and centres of activity from 160 m to 70 cm, including QRP, digital voice, SSTV and emergency frequencies, from the RSGB band plan.
+lede: Where to call CQ or listen for activity on each band, from the <a href="https://rsgb.org/main/operating/band-plans/" rel="noopener" target="_blank">RSGB band plan</a> (January 2026 edition). Once you make contact, move off the calling frequency.
+reviewed: 2026-12-17
+sources:
+  - name: "RSGB band plan (January 2026 edition)"
+    url: "https://rsgb.org/main/operating/band-plans/"
+---
+{% from "macros/tables.njk" import dataTable, filterBar %}
+{% set tables = tables["cq-calling"].tables %}
+<aside class="callout callout-warning">
+  <p><strong>Emergency centres of activity</strong> (3.760, 7.110, 14.300, 18.160 and 21.360 MHz) are not calling frequencies. Keep them clear unless you are handling emergency traffic.</p>
+</aside>
+{{ filterBar("#calling .data-table", [{ label: "Band", col: 0, sort: "band" }, { label: "Activity", col: 1, sort: "alpha" }], tables) }}
+{{ dataTable(tables[0], { id: "calling", mono: [2], hideTitle: true }) }}
+<p class="table-note">HF SSB has no single calling frequency. Call in the phone segment, below 10 MHz on LSB and above it on USB. FT8 and other data modes are on the <a href="/digital-modes/">digital modes</a> page.</p>

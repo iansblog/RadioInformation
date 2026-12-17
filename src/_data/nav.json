@@ -1,0 +1,102 @@
+[
+  {
+    "title": "Start here",
+    "items": [
+      {
+        "title": "Getting Started",
+        "url": "/getting-started/",
+        "description": "How to get a UK amateur radio licence, what each level allows, and where to learn."
+      },
+      {
+        "title": "UK Callsigns",
+        "url": "/callsigns/",
+        "description": "What M7, 2E0, M0 and G callsigns mean, regional letters, suffixes and operating abroad."
+      },
+      {
+        "title": "Operating Basics",
+        "url": "/operating-basics/",
+        "description": "Phonetic alphabet, Q-codes, signal reports and how a typical contact goes."
+      }
+    ]
+  },
+  {
+    "title": "Operating",
+    "items": [
+      {
+        "title": "Band Plan",
+        "url": "/band-plan/",
+        "description": "UK frequency allocations and power limits for Foundation, Intermediate and Full licences."
+      },
+      {
+        "title": "Calling Frequencies",
+        "url": "/cq-calling/",
+        "description": "Calling frequencies and centres of activity from 160 m to 70 cm, including QRP, SSTV and emergency frequencies."
+      },
+      {
+        "title": "Digital Modes",
+        "url": "/digital-modes/",
+        "description": "FT8, FT4, WSPR, RTTY, SSTV and more: frequencies, software and bandwidth, filterable by mode and band."
+      },
+      {
+        "title": "Digital Voice",
+        "url": "/digital-voice-modes/",
+        "description": "DMR, D-STAR, System Fusion, M17 and other digital voice systems."
+      }
+    ]
+  },
+  {
+    "title": "Propagation",
+    "items": [
+      {
+        "title": "Band Propagation",
+        "url": "/propagation/",
+        "description": "Which bands open for DX, regional, NVIS or local contacts through the day."
+      },
+      {
+        "title": "Solar Activity",
+        "url": "/solar-activity/",
+        "description": "How solar flux and the K-index affect HF conditions, with live solar data."
+      }
+    ]
+  },
+  {
+    "title": "Technical",
+    "items": [
+      {
+        "title": "Calculators",
+        "url": "/calculators/",
+        "description": "Antenna lengths, power and dB, SWR, coax loss, and your Maidenhead locator."
+      },
+      {
+        "title": "Antenna Tuning",
+        "url": "/antenna-tuning/",
+        "description": "Half-wave dipole lengths and target SWR for each band."
+      },
+      {
+        "title": "SDR Applications",
+        "url": "/sdr-applications/",
+        "description": "Things to receive with a software-defined radio, and the software to use."
+      },
+      {
+        "title": "EMF Compliance",
+        "url": "/emf-compliance/",
+        "description": "What the UK EMF licence condition requires, with example separation distances."
+      }
+    ]
+  },
+  {
+    "title": "Resources",
+    "items": [
+      {
+        "title": "Live Tools",
+        "url": "/live-tools/",
+        "description": "Links to DX clusters, PSK Reporter, repeater lists, satellite passes and more."
+      },
+      {
+        "title": "Wall Charts",
+        "url": "/wall-chart/",
+        "description": "Printable one-page band plans for each UK licence level."
+      }
+    ]
+  }
+]

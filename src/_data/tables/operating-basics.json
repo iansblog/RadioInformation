@@ -1,0 +1,233 @@
+{
+  "tables": [
+    {
+      "title": "Q-codes",
+      "headers": [
+        "Code",
+        "As a question",
+        "As a statement"
+      ],
+      "rows": [
+        [
+          "QRL",
+          "Is this frequency in use?",
+          "The frequency is in use"
+        ],
+        [
+          "QRM",
+          "Are you getting interference?",
+          "Man-made interference"
+        ],
+        [
+          "QRN",
+          "Are you troubled by static?",
+          "Natural noise or static"
+        ],
+        [
+          "QRO",
+          "Shall I increase power?",
+          "Increase power / high power"
+        ],
+        [
+          "QRP",
+          "Shall I reduce power?",
+          "Reduce power / low power"
+        ],
+        [
+          "QRQ",
+          "Shall I send faster?",
+          "Send faster"
+        ],
+        [
+          "QRS",
+          "Shall I send slower?",
+          "Send slower"
+        ],
+        [
+          "QRT",
+          "Shall I stop sending?",
+          "Stopping transmission / closing down"
+        ],
+        [
+          "QRV",
+          "Are you ready?",
+          "I am ready"
+        ],
+        [
+          "QRX",
+          "When will you call again?",
+          "Wait / stand by"
+        ],
+        [
+          "QRZ",
+          "Who is calling me?",
+          "You are being called by…"
+        ],
+        [
+          "QSB",
+          "Are my signals fading?",
+          "Your signals are fading"
+        ],
+        [
+          "QSL",
+          "Can you acknowledge receipt?",
+          "I acknowledge receipt / confirmation card"
+        ],
+        [
+          "QSO",
+          "Can you contact…?",
+          "A contact between stations"
+        ],
+        [
+          "QSY",
+          "Shall I change frequency?",
+          "Change frequency"
+        ],
+        [
+          "QTH",
+          "What is your location?",
+          "My location is…"
+        ]
+      ]
+    },
+    {
+      "title": "Readability (R)",
+      "headers": [
+        "R",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "1",
+          "Unreadable"
+        ],
+        [
+          "2",
+          "Barely readable"
+        ],
+        [
+          "3",
+          "Readable with considerable difficulty"
+        ],
+        [
+          "4",
+          "Readable with practically no difficulty"
+        ],
+        [
+          "5",
+          "Perfectly readable"
+        ]
+      ]
+    },
+    {
+      "title": "Signal strength (S)",
+      "headers": [
+        "S",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "1",
+          "Faint, barely perceptible"
+        ],
+        [
+          "2",
+          "Very weak"
+        ],
+        [
+          "3",
+          "Weak"
+        ],
+        [
+          "4",
+          "Fair"
+        ],
+        [
+          "5",
+          "Fairly good"
+        ],
+        [
+          "6",
+          "Good"
+        ],
+        [
+          "7",
+          "Moderately strong"
+        ],
+        [
+          "8",
+          "Strong"
+        ],
+        [
+          "9",
+          "Extremely strong"
+        ]
+      ]
+    },
+    {
+      "title": "Abbreviations",
+      "headers": [
+        "Abbreviation",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "CQ",
+          "Calling any station"
+        ],
+        [
+          "DE",
+          "From (this is)"
+        ],
+        [
+          "K",
+          "Over, go ahead"
+        ],
+        [
+          "KN",
+          "Over, named station only"
+        ],
+        [
+          "73",
+          "Best regards"
+        ],
+        [
+          "88",
+          "Love and kisses"
+        ],
+        [
+          "OM / YL / XYL",
+          "Old man (any male operator) / young lady / wife"
+        ],
+        [
+          "DX",
+          "Long distance"
+        ],
+        [
+          "5NN",
+          "599 in CW shorthand"
+        ],
+        [
+          "RR73",
+          "Report received, best regards (FT8)"
+        ],
+        [
+          "SK",
+          "End of contact"
+        ],
+        [
+          "TU",
+          "Thank you"
+        ],
+        [
+          "WX",
+          "Weather"
+        ],
+        [
+          "UR",
+          "Your"
+        ]
+      ]
+    }
+  ]
+}

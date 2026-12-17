@@ -1,0 +1,48 @@
+[
+  {
+    "title": "Who can hear me?",
+    "items": [
+      { "name": "PSK Reporter", "url": "https://pskreporter.info/pskmap.html", "description": "Map of where your FT8 and other data mode signals are being received." },
+      { "name": "Reverse Beacon Network", "url": "https://www.reversebeacon.net/", "description": "Automatic skimmers report where your CW and RTTY calls are heard." },
+      { "name": "WSPRnet", "url": "https://www.wsprnet.org/", "description": "Reports from WSPR beacons: test your antenna with milliwatts." }
+    ]
+  },
+  {
+    "title": "DX and spots",
+    "items": [
+      { "name": "DX Summit", "url": "https://www.dxsummit.fi/", "description": "Live DX cluster spots, filterable by band and mode." },
+      { "name": "Club Log", "url": "https://clublog.org/", "description": "Log matching, DXCC league tables and the most wanted countries list." },
+      { "name": "QRZ.com", "url": "https://www.qrz.com/", "description": "Look up any callsign; free account needed for full details." }
+    ]
+  },
+  {
+    "title": "Conditions and space weather",
+    "items": [
+      { "name": "HamQSL solar data", "url": "https://www.hamqsl.com/solar.html", "description": "Solar flux, K-index and calculated band conditions (used on this site)." },
+      { "name": "Met Office space weather", "url": "https://www.metoffice.gov.uk/weather/specialist-forecasts/space-weather", "description": "UK forecasts for geomagnetic storms, solar flares and aurora." },
+      { "name": "Blitzortung lightning map", "url": "https://www.blitzortung.org/", "description": "Live lightning strikes. Disconnect your antennas when storms are close." }
+    ]
+  },
+  {
+    "title": "Repeaters and news",
+    "items": [
+      { "name": "UK repeater list", "url": "https://ukrepeater.net/", "description": "Every UK repeater, gateway and beacon, maintained by the ETCC." },
+      { "name": "GB2RS news", "url": "https://rsgb.org/main/gb2rs/", "description": "The RSGB's weekly news, read on air and published online." }
+    ]
+  },
+  {
+    "title": "Satellites and the ISS",
+    "items": [
+      { "name": "AMSAT pass predictions", "url": "https://www.amsat.org/track/", "description": "When amateur satellites pass over your location." },
+      { "name": "Heavens-Above", "url": "https://www.heavens-above.com/", "description": "Satellite and ISS pass times and sky charts." },
+      { "name": "ARISS", "url": "https://www.ariss.org/", "description": "Amateur radio on the International Space Station: contacts and SSTV events." }
+    ]
+  },
+  {
+    "title": "Listen online",
+    "items": [
+      { "name": "University of Twente WebSDR", "url": "http://websdr.ewi.utwente.nl:8901/", "description": "Listen to all of HF in your browser from the Netherlands." },
+      { "name": "KiwiSDR map", "url": "http://rx.linkfanel.net/", "description": "Hundreds of public receivers worldwide: hear how your signal arrives." }
+    ]
+  }
+]

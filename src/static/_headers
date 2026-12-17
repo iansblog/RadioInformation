@@ -1,0 +1,17 @@
+# Cloudflare Pages headers: https://developers.cloudflare.com/pages/configuration/headers/
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://www.hamqsl.com; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# CSS and JS URLs carry a ?v= build version, so they can be cached for a long time.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Always check for a new service worker and manifest.
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache

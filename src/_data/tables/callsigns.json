@@ -1,0 +1,145 @@
+{
+  "tables": [
+    {
+      "title": "Callsign prefixes",
+      "headers": [
+        "Prefix",
+        "Licence it was issued for",
+        "Example (England)"
+      ],
+      "rows": [
+        [
+          "M7",
+          "Foundation (current series)",
+          "M7ABC"
+        ],
+        [
+          "M3, M6",
+          "Foundation (earlier series)",
+          "M6ABC"
+        ],
+        [
+          "2E0, 2E1",
+          "Intermediate. The E is the regional letter, so it changes with location",
+          "2E0ABC"
+        ],
+        [
+          "M0, M1, M5",
+          "Full",
+          "M0ABC"
+        ],
+        [
+          "G0 to G8",
+          "Full (older series; two-letter suffixes are the oldest)",
+          "G4ABC"
+        ],
+        [
+          "G or M + digit + one letter",
+          "Contest callsign, issued to Full licensees",
+          "G5X"
+        ],
+        [
+          "GB",
+          "Special event station, issued to Full licensees",
+          "GB2ABC"
+        ]
+      ]
+    },
+    {
+      "title": "Regional Secondary Locators",
+      "headers": [
+        "Region",
+        "Personal licences",
+        "Full (Club) licences",
+        "Foundation example",
+        "Intermediate example"
+      ],
+      "rows": [
+        [
+          "England",
+          "E (optional)",
+          "X",
+          "M7ABC or ME7ABC",
+          "2E0ABC"
+        ],
+        [
+          "Scotland",
+          "M",
+          "S",
+          "MM7ABC",
+          "2M0ABC"
+        ],
+        [
+          "Wales",
+          "W",
+          "C",
+          "MW7ABC",
+          "2W0ABC"
+        ],
+        [
+          "Northern Ireland",
+          "I",
+          "N",
+          "MI7ABC",
+          "2I0ABC"
+        ],
+        [
+          "Isle of Man",
+          "D",
+          "T",
+          "MD7ABC",
+          "2D0ABC"
+        ],
+        [
+          "Jersey",
+          "J",
+          "H",
+          "MJ7ABC",
+          "2J0ABC"
+        ],
+        [
+          "Guernsey",
+          "U",
+          "P",
+          "MU7ABC",
+          "2U0ABC"
+        ]
+      ]
+    },
+    {
+      "title": "Common suffixes",
+      "headers": [
+        "Suffix",
+        "Meaning",
+        "Example"
+      ],
+      "rows": [
+        [
+          "/P",
+          "Portable: operating from a temporary location",
+          "M0ABC/P"
+        ],
+        [
+          "/M",
+          "Mobile: operating from a vehicle",
+          "M0ABC/M"
+        ],
+        [
+          "/MM",
+          "Maritime mobile: operating from a boat at sea",
+          "M0ABC/MM"
+        ],
+        [
+          "/A",
+          "Alternative address: operating from another fixed address",
+          "M0ABC/A"
+        ],
+        [
+          "/QRP",
+          "Low power",
+          "M0ABC/QRP"
+        ]
+      ]
+    }
+  ]
+}

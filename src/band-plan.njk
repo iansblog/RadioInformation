@@ -1,0 +1,31 @@
+---
+title: UK Band Plan
+section: Operating
+description: UK amateur radio frequency allocations and maximum power for Foundation, Intermediate and Full licences, from Ofcom's 2024 licence terms.
+lede: Frequency allocations and maximum power for each UK licence class, from <a href="https://www.ofcom.org.uk/siteassets/resources/documents/spectrum/emf/emf-amateur-licence-terms-and-conditions.pdf?v=368354" rel="noopener" target="_blank">Ofcom's licence terms</a> (published 21 February 2024). Pick a band to compare what each licence allows.
+reviewed: 2026-12-17
+sources:
+  - name: "Ofcom amateur radio licence terms (OFW611, February 2024)"
+    url: "https://www.ofcom.org.uk/siteassets/resources/documents/spectrum/emf/emf-amateur-licence-terms-and-conditions.pdf?v=368354"
+---
+{% from "macros/tables.njk" import dataTable, filterBar %}
+{% set tables = tables["band-plan"].tables %}
+<nav class="jump-links" aria-label="On this page">
+  <a href="#foundation">Foundation</a><a href="#intermediate">Intermediate</a><a href="#full">Full</a><a href="#notes">Notes</a>
+</nav>
+{{ filterBar(".band-plan .data-table", [{ label: "Band", col: 0, sort: "band" }], tables) }}
+<div class="band-plan">
+  {{ dataTable(tables[0], { id: "foundation", mono: [1] }) }}
+  {{ dataTable(tables[1], { id: "intermediate", mono: [1] }) }}
+  {{ dataTable(tables[2], { id: "full", mono: [1] }) }}
+</div>
+<section id="notes">
+  <h2>Notes</h2>
+  <ul class="notes">
+    <li>Power is peak envelope power (PEP) unless ERP or EIRP is stated. Since 2024 the licence sets no mode restrictions; use the <a href="/cq-calling/">RSGB band plan</a> to choose the right part of each band.</li>
+    <li><strong>60 m (Full only):</strong> 5258.5–5264, 5276–5284, 5288.5–5292, 5298–5307, 5313–5323, 5333–5338, 5354–5358, 5362–5374.5, 5378–5382, 5395–5401.5 and 5403.5–5406.5 kHz. Maximum 200 W EIRP, antenna no higher than 20 m, double sideband no wider than 6 kHz, and only from your main address or a temporary location in the UK or Crown Dependencies.</li>
+    <li><strong>431–432 MHz</strong> may not be used within 100 km of Charing Cross, London.</li>
+    <li>Airborne operation is allowed only where an airborne power limit is shown.</li>
+    <li>This page summarises the licence. The licence document itself is what counts.</li>
+  </ul>
+</section>

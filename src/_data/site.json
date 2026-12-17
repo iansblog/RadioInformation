@@ -1,0 +1,15 @@
+{
+  "name": "Amateur Radio Information",
+  "shortName": "Radio Info",
+  "description": "Quick-reference tables for UK radio amateurs: band plans, calling frequencies, propagation, digital modes, SDR and EMF guidance.",
+  "url": "https://amatureradio.26580.co.uk",
+  "locale": "en-GB",
+  "callsign": "M7IBW",
+  "qrz": "https://www.qrz.com/db/M7IBW",
+  "github": "https://github.com/iansblog/RadioInformation",
+  "ofcomLicence": "https://www.ofcom.org.uk/siteassets/resources/documents/spectrum/emf/emf-amateur-licence-terms-and-conditions.pdf?v=368354",
+  "solarWidget": {
+    "link": "https://www.hamqsl.com/solar.html",
+    "image": "https://www.hamqsl.com/solar101pic.php"
+  }
+}

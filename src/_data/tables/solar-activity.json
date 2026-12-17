@@ -1,0 +1,79 @@
+{
+  "tables": [
+    {
+      "title": "Solar flux index (SFI)",
+      "headers": [
+        "SFI",
+        "Conditions",
+        "What to expect on HF"
+      ],
+      "rows": [
+        [
+          "Below 70",
+          "Very low",
+          "Solar minimum. Higher bands mostly closed; use 40 m and below for DX"
+        ],
+        [
+          "70 to 90",
+          "Low",
+          "20 m usable by day; 15 m and above rarely open"
+        ],
+        [
+          "90 to 120",
+          "Moderate",
+          "20 m and 17 m reliable by day; 15 m opens at times"
+        ],
+        [
+          "120 to 150",
+          "Good",
+          "15 m and 12 m open regularly; 10 m sometimes"
+        ],
+        [
+          "150 to 200",
+          "Very good",
+          "10 m open for worldwide DX"
+        ],
+        [
+          "Above 200",
+          "Excellent",
+          "All HF bands open; 6 m F2 openings possible"
+        ]
+      ]
+    },
+    {
+      "title": "K-index",
+      "headers": [
+        "K-index",
+        "Geomagnetic field",
+        "What to expect on HF"
+      ],
+      "rows": [
+        [
+          "0 to 1",
+          "Quiet",
+          "Best conditions, especially on the low bands and polar paths"
+        ],
+        [
+          "2 to 3",
+          "Unsettled",
+          "Generally fine; some weakening on polar paths"
+        ],
+        [
+          "4",
+          "Active",
+          "Noisier bands and poor polar paths; aurora possible on VHF"
+        ],
+        [
+          "5 to 6",
+          "Minor to moderate storm (G1 to G2)",
+          "HF degraded, especially at higher latitudes; auroral openings on 6 m and 2 m"
+        ],
+        [
+          "7 to 9",
+          "Strong to extreme storm (G3 to G5)",
+          "HF may black out for hours; strong auroral VHF openings"
+        ]
+      ]
+    }
+  ]
+}

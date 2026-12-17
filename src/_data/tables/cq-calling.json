@@ -1,0 +1,333 @@
+{
+  "tables": [
+    {
+      "title": "Calling frequencies and centres of activity",
+      "headers": [
+        "Band",
+        "Activity",
+        "Frequency (MHz)",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "160 m",
+          "CW QRP",
+          "1.836",
+          ""
+        ],
+        [
+          "160 m",
+          "SSB",
+          "1.843 to 2.000",
+          "Phone segment. Above 1.850 MHz the maximum is 32 W (25 W Foundation)"
+        ],
+        [
+          "80 m",
+          "CW QRP",
+          "3.560",
+          ""
+        ],
+        [
+          "80 m",
+          "Digital voice",
+          "3.630",
+          ""
+        ],
+        [
+          "80 m",
+          "SSB QRP",
+          "3.690",
+          ""
+        ],
+        [
+          "80 m",
+          "SSTV / image",
+          "3.735",
+          ""
+        ],
+        [
+          "80 m",
+          "Emergency",
+          "3.760",
+          "IARU Region 1 emergency centre of activity: keep clear unless handling emergency traffic"
+        ],
+        [
+          "60 m",
+          "CW QRP",
+          "5.262",
+          "Full licence only"
+        ],
+        [
+          "60 m",
+          "UK emergency",
+          "5.2785",
+          "May be used for UK emergency communications traffic"
+        ],
+        [
+          "40 m",
+          "CW QRP",
+          "7.030",
+          ""
+        ],
+        [
+          "40 m",
+          "Digital voice",
+          "7.070",
+          ""
+        ],
+        [
+          "40 m",
+          "SSB QRP",
+          "7.090",
+          ""
+        ],
+        [
+          "40 m",
+          "Emergency",
+          "7.110",
+          "IARU Region 1 emergency centre of activity: keep clear unless handling emergency traffic"
+        ],
+        [
+          "40 m",
+          "SSTV / image",
+          "7.165",
+          ""
+        ],
+        [
+          "30 m",
+          "CW QRP",
+          "10.116",
+          "CW and narrow-band data only: no SSB on 30 m"
+        ],
+        [
+          "20 m",
+          "CW QRP",
+          "14.060",
+          ""
+        ],
+        [
+          "20 m",
+          "Digital voice",
+          "14.130",
+          ""
+        ],
+        [
+          "20 m",
+          "DXpeditions",
+          "14.195",
+          "±5 kHz priority for DXpeditions"
+        ],
+        [
+          "20 m",
+          "SSTV / image",
+          "14.230",
+          ""
+        ],
+        [
+          "20 m",
+          "SSB QRP",
+          "14.285",
+          ""
+        ],
+        [
+          "20 m",
+          "Emergency",
+          "14.300",
+          "Global emergency centre of activity: keep clear unless handling emergency traffic"
+        ],
+        [
+          "17 m",
+          "CW QRP",
+          "18.086",
+          ""
+        ],
+        [
+          "17 m",
+          "SSB QRP",
+          "18.130",
+          ""
+        ],
+        [
+          "17 m",
+          "Digital voice",
+          "18.150",
+          ""
+        ],
+        [
+          "17 m",
+          "Emergency",
+          "18.160",
+          "Global emergency centre of activity: keep clear unless handling emergency traffic"
+        ],
+        [
+          "15 m",
+          "CW QRP",
+          "21.060",
+          ""
+        ],
+        [
+          "15 m",
+          "Digital voice",
+          "21.180",
+          ""
+        ],
+        [
+          "15 m",
+          "QRP",
+          "21.285",
+          ""
+        ],
+        [
+          "15 m",
+          "SSTV / image",
+          "21.340",
+          ""
+        ],
+        [
+          "15 m",
+          "Emergency",
+          "21.360",
+          "Global emergency centre of activity: keep clear unless handling emergency traffic"
+        ],
+        [
+          "12 m",
+          "CW QRP",
+          "24.906",
+          ""
+        ],
+        [
+          "12 m",
+          "SSB QRP",
+          "24.950",
+          ""
+        ],
+        [
+          "12 m",
+          "Digital voice",
+          "24.960",
+          ""
+        ],
+        [
+          "10 m",
+          "CW QRP",
+          "28.060",
+          ""
+        ],
+        [
+          "10 m",
+          "Digital voice",
+          "28.330",
+          ""
+        ],
+        [
+          "10 m",
+          "QRP",
+          "28.360",
+          ""
+        ],
+        [
+          "10 m",
+          "SSTV / image",
+          "28.680",
+          ""
+        ],
+        [
+          "10 m",
+          "FM calling",
+          "29.600",
+          "FM simplex 29.100 to 29.200 MHz"
+        ],
+        [
+          "6 m",
+          "SSB / CW",
+          "50.150",
+          "International centre of activity"
+        ],
+        [
+          "6 m",
+          "Digital voice",
+          "50.630",
+          "DV calling"
+        ],
+        [
+          "6 m",
+          "FM calling",
+          "51.510",
+          ""
+        ],
+        [
+          "4 m",
+          "CW / SSB",
+          "70.200",
+          ""
+        ],
+        [
+          "4 m",
+          "FM calling",
+          "70.450",
+          ""
+        ],
+        [
+          "2 m",
+          "CW",
+          "144.050",
+          ""
+        ],
+        [
+          "2 m",
+          "SSB",
+          "144.300",
+          ""
+        ],
+        [
+          "2 m",
+          "SSTV / image",
+          "144.500",
+          ""
+        ],
+        [
+          "2 m",
+          "Digital voice",
+          "144.6125",
+          "UK DV calling channel"
+        ],
+        [
+          "2 m",
+          "APRS",
+          "144.800",
+          ""
+        ],
+        [
+          "2 m",
+          "FM calling",
+          "145.500",
+          "Move to a simplex channel (145.200 to 145.5875) once in contact"
+        ],
+        [
+          "70 cm",
+          "CW / SSB",
+          "432.200",
+          ""
+        ],
+        [
+          "70 cm",
+          "FM calling",
+          "433.500",
+          ""
+        ],
+        [
+          "70 cm",
+          "APRS",
+          "433.800",
+          "Where 144.800 cannot be used"
+        ],
+        [
+          "70 cm",
+          "Digital voice",
+          "438.6125",
+          "UK DV calling channel"
+        ]
+      ]
+    }
+  ]
+}

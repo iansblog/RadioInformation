@@ -1,0 +1,12 @@
+---
+title: Digital Voice Modes
+section: Operating
+description: DMR, D-STAR, Yaesu System Fusion, WIRES-X, M17 and other digital voice systems compared.
+lede: The main digital voice systems you will hear on the amateur bands and on repeaters, plus some professional systems you may come across.
+reviewed: 2026-12-17
+sources:
+  - name: "RSGB band plan (January 2026 edition)"
+    url: "https://rsgb.org/main/operating/band-plans/"
+---
+{% from "macros/tables.njk" import dataTable %}
+{{ dataTable(tables["digital-voice-modes"].tables[0], { hideTitle: true }) }}
