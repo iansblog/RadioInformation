@@ -56,7 +56,8 @@
 
     <main id="main" class="content">
       {% if page.url != "/" %}
-      <header class="page-header">
+      <header class="page-header frame">
+        <div class="halftone-clouds" aria-hidden="true"></div>
         {% if section %}<p class="eyebrow">{{ section }}</p>{% endif %}
         <h1>{{ title }}</h1>
         {% if lede %}<p class="lede">{{ lede | safe }}</p>{% endif %}

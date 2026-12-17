@@ -94,12 +94,61 @@ function hhmm(hours) {
 function showSunTimes() {
   const times = sunTimes(new Date(), LONDON.lat, LONDON.lon);
   document.querySelectorAll("[data-sun-time]").forEach((el) => { el.textContent = hhmm(times[el.dataset.sunTime]); });
+  showNow();
+}
+
+// ---- What's likely open now ------------------------------------------------------------------------
+// A rule-of-thumb summary from the time of day in the UK, refined with HamQSL's band ratings and the
+// K-index once the live data has loaded. It is a starting point, not a forecast.
+let solar = null;
+
+function phaseNow(date = new Date()) {
+  const { dawn, rise, set, dusk } = sunTimes(date, LONDON.lat, LONDON.lon);
+  const h = date.getUTCHours() + date.getUTCMinutes() / 60;
+  if (rise == null) return "night";
+  if ((h >= dawn && h < rise + 0.5) || (h > set - 0.5 && h <= dusk)) return "greyline";
+  return h >= rise && h <= set ? "day" : "night";
+}
+
+const PHASE = {
+  day: { label: "Daytime", tip: "the higher HF bands (20 m to 10 m) are usually best for DX, with 40 m for the UK and Europe." },
+  night: { label: "Night", tip: "the lower bands (160 m to 40 m) are usually best; the higher bands tend to close." },
+  greyline: { label: "Grey line", tip: "a good time to try 160 m, 80 m and 40 m for long-distance contacts along the grey line." },
+};
+
+function showNow() {
+  const phaseEl = document.querySelector("[data-now-phase]");
+  const textEl = document.querySelector("[data-now-text]");
+  if (!phaseEl || !textEl) return;
+  const phase = phaseNow();
+  phaseEl.textContent = PHASE[phase].label;
+  let text = `In the UK: ${PHASE[phase].tip}`;
+
+  if (solar) {
+    // HamQSL rates band groups for day and night; at the grey line use whichever is coming.
+    const period = phase === "day" ? "day" : phase === "night" ? "night" : new Date().getUTCHours() < 12 ? "day" : "night";
+    const rated = (c) => solar.bands.filter((b) => b.time === period && b.condition === c).map((b) => b.name.replace("-", "–"));
+    const good = rated("Good"), fair = rated("Fair");
+    if (good.length || fair.length) {
+      const parts = [];
+      if (good.length) parts.push(`${good.join(", ")} good`);
+      if (fair.length) parts.push(`${fair.join(", ")} fair`);
+      text += ` HamQSL rates ${parts.join("; ")} for the ${period}.`;
+    } else {
+      text += ` HamQSL rates all HF bands poor for the ${period} at the moment.`;
+    }
+    const k = parseFloat(solar.kIndex);
+    if (k >= 5) text += ` K-index ${k}: a geomagnetic storm, so HF may be disrupted; watch 6 m and 2 m for aurora.`;
+    else if (k >= 4) text += ` K-index ${k}: unsettled, so expect noisier, less reliable HF.`;
+  }
+  textEl.textContent = text;
 }
 
 if (utcTime) {
   tick();
   showSunTimes();
   setInterval(showSunTimes, 3600000);
+  setInterval(showNow, 60000);
   drawGreyline();
   setInterval(tick, 1000);
   setInterval(drawGreyline, 60000);
@@ -128,6 +177,8 @@ async function loadSolar() {
       .map(([name, t]) => `<tr><th scope="row">${esc(name).replace("-", " – ")}</th><td>${badge(t.day)}</td><td>${badge(t.night)}</td></tr>`)
       .join("");
     widget.querySelector(".solar-live").hidden = false;
+    solar = data;
+    showNow();
     widget.querySelector(".solar-fallback").hidden = true;
   } catch {
     // Keep the image fallback.

@@ -234,16 +234,19 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 @media (prefers-reduced-motion: reduce) { .sidebar, .nav-open .sidebar { transition: none; } }
 
 /* ---- Page header -------------------------------------------------------- */
-.page-header { position: relative; margin-bottom: 1.75rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--border); }
-.page-header::after {
-  content: ""; position: absolute; right: 0; bottom: 0; width: min(48%, 620px); height: 100%; z-index: -1;
-  background: url("/img/halftone-mist.svg") right bottom / auto 100% repeat-x;
-  -webkit-mask-image: linear-gradient(to left, #000 25%, transparent);
-  mask-image: linear-gradient(to left, #000 25%, transparent);
-  opacity: .75; pointer-events: none;
+.page-header { margin-bottom: 1.75rem; padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 3vw, 2.5rem); }
+.page-header h1 { margin-bottom: .35em; }
+.page-header .eyebrow { color: var(--cloud); }
+.page-header .lede { color: var(--frame-muted); margin: 0; max-width: 68ch; }
+/* Clouds gather at the bottom right, clear of the title and text. */
+.page-header .halftone-clouds {
+  height: 100%; left: auto; width: 45%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 20%, #000 85%), linear-gradient(to right, transparent, #000 70%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 20%, #000 85%), linear-gradient(to right, transparent, #000 70%);
+  mask-composite: intersect;
+  opacity: .8;
 }
-:root[data-theme="dark"] .page-header::after { opacity: .3; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .page-header::after { opacity: .3; } }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .55rem;
   margin: 0 0 .7rem; font: 500 .72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
@@ -369,7 +372,11 @@ a:hover > .arrow { transform: translateX(3px); }
 
 /* ---- Solar widget (image fallback) -------------------------------------- */
 .solar-widget { margin: 0; text-align: center; }
-.solar-widget img { min-height: 120px; max-width: 100%; height: auto; border-radius: var(--radius-sm); }
+.solar-widget a:has(img) {
+  display: inline-block; max-width: 100%; padding: .6rem; line-height: 0;
+  background: #000; border: 1px solid var(--frame-border); border-radius: var(--radius);
+}
+.solar-widget img { min-height: 120px; max-width: 100%; height: auto; border-radius: 6px; }
 .solar-widget figcaption { margin-top: .5rem; font-size: .82rem; color: var(--text-muted); }
 .frame .solar-widget figcaption { color: var(--frame-muted); }
 
@@ -431,8 +438,8 @@ a:hover > .arrow { transform: translateX(3px); }
 .data-table { width: 100%; border-collapse: collapse; font-size: .94rem; }
 .data-table th, .data-table td { padding: .7rem .95rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
 .data-table thead th {
-  background: var(--surface-2); font: 500 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase;
-  color: var(--text-muted); min-width: 7rem;
+  background: var(--frame); color: var(--frame-muted); border-bottom-color: var(--frame); font: 500 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  min-width: 7rem;
 }
 .data-table tbody th { font: 600 .95rem var(--display); white-space: nowrap; }
 .data-table tbody tr { transition: background .15s; }
@@ -633,6 +640,8 @@ a:hover > .arrow { transform: translateX(3px); }
   .content { padding: 0; max-width: none; }
   .page-header::after { display: none; }
   .table-wrap { overflow: visible; box-shadow: none; }
+  .data-table thead th { background: none; color: #000; border-bottom: 1px solid #000; }
+  .page-header .halftone-clouds, .now-line { display: none; }
   .reveal { opacity: 1 !important; transform: none !important; }
   body { background: #fff; color: #000; }
   .frame { background: #fff; color: #000; border-color: #ccc; min-height: 0; padding-bottom: 1rem; }
@@ -695,3 +704,14 @@ a:hover > .arrow { transform: translateX(3px); }
 .sun-times dt { font: 500 .6rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--frame-muted); }
 .sun-times dd { margin: .1rem 0 0; font: 500 1.05rem var(--mono); color: var(--white); font-variant-numeric: tabular-nums; }
 .sun-times > div:nth-child(2) dd, .sun-times > div:nth-child(3) dd { color: var(--cloud); }
+
+/* What's likely open now */
+.now-line {
+  margin: 0 0 .8rem; padding: .6rem .8rem; max-width: 62ch;
+  border: 1px solid var(--frame-border); border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--cobalt) 22%, transparent); color: var(--frame-text); font-size: .9rem;
+}
+.now-phase {
+  display: inline-block; margin-right: .35rem; padding: .05rem .55rem; border-radius: 999px;
+  background: var(--cloud); color: var(--ink); font: 500 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; vertical-align: 1px;
+}
